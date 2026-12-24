@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Fuja dos Faixas Brancas</title>
-<meta name="claude:search" content="Jogo de corrida infinita em uma academia de jiu-jitsu, em português. O jogador pula, dá pulo duplo, plana e desliza para escapar dos faixas brancas, junta as moedas que formam SPARTAN para sortear poderes, como o cavalo de Troia e a legião, enfrenta 13 chefões e libera kimonos. O progresso fica salvo em contas no aparelho. Visual de desenho animado, tela deitada, joga com toque ou teclado. Runner, endless runner, BJJ.">
-<meta name="description" content="Jogo de corrida em uma academia de jiu-jitsu: pule, plane e passe por 13 chefões.">
+<meta name="claude:search" content="Jogo de corrida infinita em uma academia de jiu-jitsu, em português. O jogador pula, dá pulo duplo, plana e desliza para escapar dos faixas brancas, junta as moedas que formam SPARTAN para sortear poderes, como o cavalo de Troia e a legião, enfrenta 17 chefões e libera kimonos. O progresso fica salvo em contas no aparelho. Visual de desenho animado, tela deitada, joga com toque ou teclado. Runner, endless runner, BJJ.">
+<meta name="description" content="Jogo de corrida em uma academia de jiu-jitsu: pule, plane e passe por 17 chefões.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1028">
@@ -230,7 +230,6 @@ input[type=text]{flex:1;width:100%;min-height:46px;padding:8px 13px;border-radiu
 .roster-option small{display:none}
 .roster-option .roster-unlock{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;font-size:0;display:none}
 .roster-option[data-unlocked=true] .roster-unlock{display:block;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7' fill='none' stroke='%2306281c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.roster-option[data-secret=true]{border-color:#b58cff}
 .roster-option[aria-pressed=true]{border-color:var(--gold);background:#3a3f7c;box-shadow:0 0 0 2px var(--gold)}
 .roster-detail{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);gap:14px;min-height:0;border-radius:20px;background:#0a10286b;padding:10px 14px}
 .roster-art{display:flex;flex-direction:column;align-items:center;min-height:0}
@@ -300,7 +299,7 @@ input[type=text]{flex:1;width:100%;min-height:46px;padding:8px 13px;border-radiu
   .player-profile-form label{display:none}#profile-status{font-size:13px;margin-top:3px}
   .cosmetic-card{min-height:112px}.wardrobe-items{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
   .cosmetic-detail{padding:6px 12px}.cosmetic-detail p{display:none}.cosmetic-detail #wardrobe-status{display:none}
-  .roster-copy{gap:5px}.roster-tactic{display:none}.roster-copy .play{min-height:44px}
+  .roster-copy{gap:5px}.roster-quote{display:none}.roster-copy .play{min-height:44px}
   .achievement-list{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
   #score{font-size:33px}.boss-dialogue{font-size:16px;top:calc(var(--st) + 58px)}
   #coach-note{top:calc(var(--st) + 62px)}
@@ -366,6 +365,12 @@ html,body,#stage,#stage *{-webkit-user-select:none;user-select:none;-webkit-touc
 .overlay[data-state=menu] .cta{width:max-content;max-width:calc(100cqw - 36px);gap:10px}.overlay[data-state=menu] .cta .play{flex:none}.overlay[data-state=menu] .profile-button{max-width:160px;min-width:0}
 #life-buy{background:#111938}
 .overlay[data-state=over] .cta{gap:9px;flex-wrap:nowrap}.overlay[data-state=over] .cta .play{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
+
+.roster-option::before{content:'';position:absolute;left:10px;right:10px;bottom:-1px;height:6px;border-radius:6px 6px 0 0;background:var(--belt,#fff);box-shadow:0 0 0 1.5px #0a1028}
+.roster-option{padding-bottom:12px}
+
+.overlay[data-state=menu] .nav button{padding-inline:2px;white-space:nowrap;letter-spacing:-.2px}
+#stage.boss-active #helms:not(.on){display:none}#stage.boss-active #helms.on{top:calc(var(--st) + 100px)}
 </style>
 </head>
 <body>
@@ -411,7 +416,7 @@ html,body,#stage,#stage *{-webkit-user-select:none;user-select:none;-webkit-touc
     <span id="tag"></span>
     <h1 id="headline"><em>Fuja dos</em><span>Faixas Brancas!</span></h1>
     <strong id="result" hidden></strong>
-    <p id="message">Pulo duplo, asa de kimono e 13 chefões no caminho.</p>
+    <p id="message">Pulo duplo, asa de kimono e 17 chefões no caminho.</p>
     <div id="earnings" hidden><div class="earned-line"><canvas class="oss-icon" width="84" height="84" aria-hidden="true"></canvas><strong id="earned">+0</strong><span id="earned-from"></span></div>
       <button id="next-item" type="button"><span id="next-icon"></span><span class="next-copy"><strong id="next-name"></strong><span class="mission-track"><i id="next-bar"></i></span><small id="next-need"></small></span></button></div>
     <button id="run-rewards" type="button" hidden></button>
@@ -465,7 +470,7 @@ html,body,#stage,#stage *{-webkit-user-select:none;user-select:none;-webkit-touc
     <article id="roster-detail" class="roster-detail">
       <div class="roster-art"><canvas id="roster-portrait" width="560" height="640" aria-label="Retrato do chefão escolhido"></canvas><span id="roster-rank" class="roster-belt"></span></div>
       <div class="roster-copy scroll"><span id="roster-role" class="roster-role"></span><h3 id="roster-title"></h3><div id="roster-attack" class="roster-attack"></div><p id="roster-quote" class="roster-quote"></p><p id="roster-tactic" class="roster-tactic"></p><p id="roster-reward" class="roster-reward"></p>
-        <ol id="roster-phases" class="roster-phases" hidden><li>O Sensei: escudos espartanos</li><li>O Mestre da Legião: os 12 ataques anteriores</li><li>Big Boss Supremo: tudo combinado</li></ol>
+        <ol id="roster-phases" class="roster-phases" hidden><li>O Sensei: escudos espartanos</li><li>O Mestre da Legião: os golpes dos outros chefes</li><li>Big Boss Supremo: tudo combinado</li></ol>
         <button id="roster-practice" class="play" type="button">Revanche</button><button id="roster-campaign" class="sub" type="button">Jogar a corrida</button><p id="roster-note" class="roster-note"></p></div>
     </article>
   </div>
@@ -516,34 +521,38 @@ try{void localStorage;}catch{window.memoryOnly=true;const m=new Map();Object.def
    ============================================================ */
 const ECONOMY_KEY='whitebelts.economy.v1';
 const PAY={meters:50,daily:40,bossFirst:100,bossAgain:25,close:1};
-const LIFE_PRICE=150,LIFE_MAX=3;
+/* Vidas para a próxima corrida: a segunda custa mais que a primeira, a terceira mais ainda. */
+const LIFE_PRICES=[500,750,1000],LIFE_MAX=LIFE_PRICES.length;
+/* Itens de época: fora do mês somem da loja. Quem comprou fica com eles. */
+const SEASON={Natal:12};
+const inSeason=(it,day=localDay())=>!it.special||Number(day.slice(5,7))===SEASON[it.special];
 const SHOP_ITEMS=[
-  {id:'shop-warm-band',slot:'headwear',value:'warm_band',name:'Testeira Aquecimento',price:280,color:'#e9f4ff',desc:'Atoalhada, para o primeiro treino do dia.'},
-  {id:'shop-topknot',slot:'hair',value:'topknot',name:'Coque Samurai',price:360,color:'#3a2430',desc:'Cabelo preso no alto. Ninguém puxa no tatame.'},
-  {id:'shop-retro',slot:'eyewear',value:'retro',name:'Óculos Retrô',price:440,color:'#e2483d',desc:'Aros redondos vermelhos, direto dos anos setenta.'},
-  {id:'shop-graphite',slot:'gi',value:'graphite',name:'Kimono Grafite',price:550,color:'#626b80',desc:'Cinza fosco com costura laranja.'},
-  {id:'shop-beard',slot:'facialHair',value:'fullbeard',name:'Barba Cerrada',price:620,color:'#523322',desc:'Cara de quem treina desde a fundação da academia.'},
-  {id:'shop-earguard',slot:'headwear',value:'earguard',name:'Orelheira de Treino',price:700,color:'#f2662b',desc:'Protege a orelha de quem não foge do solo.'},
-  {id:'shop-olive',slot:'gi',value:'olive',name:'Kimono Verde-Oliva',price:820,color:'#74823f',desc:'Verde militar para o espartano de campo.'},
-  {id:'shop-braids',slot:'hair',value:'braids',name:'Tranças de Combate',price:880,color:'#33212b',desc:'Tranças rentes que balançam na corrida.'},
-  {id:'shop-backpack',slot:'accessory',value:'backpack',name:'Mochila de Treino',price:1050,color:'#f2662b',desc:'Com o kimono reserva enrolado em cima.'},
-  {id:'shop-tatame',slot:'gi',value:'tatame',name:'Kimono Tatame',price:1250,color:'#f3e6c4',desc:'Casaco cru, calça azul e faixa de borda laranja.'},
-  {id:'shop-santa-hat',slot:'headwear',value:'santa_hat',name:'Gorro de Natal',price:600,color:'#d42a2e',special:'Natal',desc:'Vermelho, com pompom que balança. Ho, ho, Oss!'},
-  {id:'shop-antlers',slot:'headwear',value:'antlers',name:'Chifres de Rena',price:650,color:'#a8713d',special:'Natal',desc:'Com guizos. A rena mais rápida do tatame.'},
-  {id:'shop-santa-beard',slot:'facialHair',value:'santa',name:'Barba do Bom Velhinho',price:750,color:'#f4f6fb',special:'Natal',desc:'Branca, comprida e quentinha.'},
-  {id:'shop-santa-sack',slot:'accessory',value:'sack',name:'Saco de Presentes',price:950,color:'#c93636',special:'Natal',desc:'Cheio de kimonos embrulhados.'},
-  {id:'shop-santa',slot:'gi',value:'santa',name:'Kimono de Papai Noel',price:1400,color:'#d42a2e',special:'Natal',desc:'Vermelho com pelo branco e cinto de fivela dourada.'},
-  {id:'shop-mohawk',slot:'hair',value:'mohawk',name:'Moicano Vermelho',price:780,color:'#d4342c',desc:'Crista alta e lateral raspada.'},
-  {id:'shop-headphones',slot:'headwear',value:'headphones',name:'Fone do Aquecimento',price:800,color:'#4fd8e6',desc:'Só toca música de entrada de campeão.'},
-  {id:'shop-afro',slot:'hair',value:'afro',name:'Black Power',price:900,color:'#3a2430',desc:'Volume máximo. O vento que lute.'},
-  {id:'shop-pixel',slot:'eyewear',value:'pixel',name:'Óculos Pixelado',price:950,color:'#1a2036',desc:'Para quem passa de fase sem piscar.'},
-  {id:'shop-brasil',slot:'gi',value:'brasil',name:'Kimono Brasil',price:1300,color:'#1f9d4d',desc:'Verde, amarelo e azul: o jiu-jitsu daqui.'},
-  {id:'shop-cape',slot:'accessory',value:'cape',name:'Capa Espartana',price:1700,color:'#c5302a',desc:'Vermelha e longa, ondula na corrida.'},
-  {id:'shop-tiger',slot:'gi',value:'tiger',name:'Kimono Tigre',price:1800,color:'#f08a24',desc:'Listras de quem vai para cima.'},
-  {id:'shop-helm',slot:'headwear',value:'spartan_helm',name:'Elmo de Leônidas',price:2300,color:'#e0a03a',desc:'Bronze polido e crista vermelha.'},
-  {id:'shop-galaxy',slot:'gi',value:'galaxy',name:'Kimono Galáxia',price:2600,color:'#3a2a78',desc:'Estrelas costuradas uma por uma.'},
-  {id:'shop-crown',slot:'headwear',value:'crown',name:'Coroa do Tatame',price:3200,color:'#ffd05e',desc:'Só para quem manda na academia.'},
-  {id:'shop-wings',slot:'accessory',value:'wings',name:'Asas da Vitória',price:4000,color:'#f4f8ff',desc:'Brancas, abertas e batendo. O item mais raro da loja.'}
+  {id:'shop-warm-band',slot:'headwear',value:'warm_band',name:'Testeira Aquecimento',price:600,color:'#e9f4ff',desc:'Atoalhada, para o primeiro treino do dia.'},
+  {id:'shop-topknot',slot:'hair',value:'topknot',name:'Coque Samurai',price:750,color:'#3a2430',desc:'Cabelo preso no alto. Ninguém puxa no tatame.'},
+  {id:'shop-retro',slot:'eyewear',value:'retro',name:'Óculos Retrô',price:900,color:'#e2483d',desc:'Aros redondos vermelhos, direto dos anos setenta.'},
+  {id:'shop-graphite',slot:'gi',value:'graphite',name:'Kimono Grafite',price:1100,color:'#626b80',desc:'Cinza fosco com costura laranja.'},
+  {id:'shop-beard',slot:'facialHair',value:'fullbeard',name:'Barba Cerrada',price:1250,color:'#523322',desc:'Cara de quem treina desde a fundação da academia.'},
+  {id:'shop-earguard',slot:'headwear',value:'earguard',name:'Orelheira de Treino',price:1400,color:'#f2662b',desc:'Protege a orelha de quem não foge do solo.'},
+  {id:'shop-olive',slot:'gi',value:'olive',name:'Kimono Verde-Oliva',price:1650,color:'#74823f',desc:'Verde militar para o espartano de campo.'},
+  {id:'shop-braids',slot:'hair',value:'braids',name:'Tranças de Combate',price:1800,color:'#33212b',desc:'Tranças rentes que balançam na corrida.'},
+  {id:'shop-backpack',slot:'accessory',value:'backpack',name:'Mochila de Treino',price:2100,color:'#f2662b',desc:'Com o kimono reserva enrolado em cima.'},
+  {id:'shop-tatame',slot:'gi',value:'tatame',name:'Kimono Tatame',price:2500,color:'#f3e6c4',desc:'Casaco cru, calça azul e faixa de borda laranja.'},
+  {id:'shop-santa-hat',slot:'headwear',value:'santa_hat',name:'Gorro de Natal',price:1000,color:'#d42a2e',special:'Natal',desc:'Vermelho, com pompom que balança. Ho, ho, Oss!'},
+  {id:'shop-antlers',slot:'headwear',value:'antlers',name:'Chifres de Rena',price:1100,color:'#a8713d',special:'Natal',desc:'Com guizos. A rena mais rápida do tatame.'},
+  {id:'shop-santa-beard',slot:'facialHair',value:'santa',name:'Barba do Bom Velhinho',price:1200,color:'#f4f6fb',special:'Natal',desc:'Branca, comprida e quentinha.'},
+  {id:'shop-santa-sack',slot:'accessory',value:'sack',name:'Saco de Presentes',price:1600,color:'#c93636',special:'Natal',desc:'Cheio de kimonos embrulhados.'},
+  {id:'shop-santa',slot:'gi',value:'santa',name:'Kimono de Papai Noel',price:2400,color:'#d42a2e',special:'Natal',desc:'Vermelho com pelo branco e cinto de fivela dourada.'},
+  {id:'shop-mohawk',slot:'hair',value:'mohawk',name:'Moicano Vermelho',price:1600,color:'#d4342c',desc:'Crista alta e lateral raspada.'},
+  {id:'shop-headphones',slot:'headwear',value:'headphones',name:'Fone do Aquecimento',price:1700,color:'#4fd8e6',desc:'Só toca música de entrada de campeão.'},
+  {id:'shop-afro',slot:'hair',value:'afro',name:'Black Power',price:1850,color:'#3a2430',desc:'Volume máximo. O vento que lute.'},
+  {id:'shop-pixel',slot:'eyewear',value:'pixel',name:'Óculos Pixelado',price:2000,color:'#1a2036',desc:'Para quem passa de fase sem piscar.'},
+  {id:'shop-brasil',slot:'gi',value:'brasil',name:'Kimono Brasil',price:2700,color:'#1f9d4d',desc:'Verde, amarelo e azul: o jiu-jitsu daqui.'},
+  {id:'shop-cape',slot:'accessory',value:'cape',name:'Capa Espartana',price:3500,color:'#c5302a',desc:'Vermelha e longa, ondula na corrida.'},
+  {id:'shop-tiger',slot:'gi',value:'tiger',name:'Kimono Tigre',price:3800,color:'#f08a24',desc:'Listras de quem vai para cima.'},
+  {id:'shop-helm',slot:'headwear',value:'spartan_helm',name:'Elmo de Leônidas',price:4800,color:'#e0a03a',desc:'Bronze polido e crista vermelha.'},
+  {id:'shop-galaxy',slot:'gi',value:'galaxy',name:'Kimono Galáxia',price:5500,color:'#3a2a78',desc:'Estrelas costuradas uma por uma.'},
+  {id:'shop-crown',slot:'headwear',value:'crown',name:'Coroa do Tatame',price:7000,color:'#ffd05e',desc:'Só para quem manda na academia.'},
+  {id:'shop-wings',slot:'accessory',value:'wings',name:'Asas da Vitória',price:9000,color:'#f4f8ff',desc:'Brancas, abertas e batendo. O item mais raro da loja.'}
 ];
 /* Três missões por vez, uma de cada trilha. Nenhuma expira. */
 const QUESTS={
@@ -620,12 +629,13 @@ function createEconomy(store,today){
     },
     quests(){return ['a','b','c'].map(k=>{const [kind,,pay]=def(k),q=st.quests[k],[title,text]=QUEST_TEXT[kind](q.goal);return {k,title,text,goal:q.goal,pay,value:Math.min(q.goal,valueOf(k)),done:!!(run&&run.lock[k])};});},
     owns:id=>st.owned.includes(id),
-    buy(id){const it=SHOP_ITEMS.find(i=>i.id===id);if(!it||st.owned.includes(id)||st.oss<it.price)return false;st.oss-=it.price;st.owned.push(id);save();return true;},
+    buy(id){const it=SHOP_ITEMS.find(i=>i.id===id);if(!it||st.owned.includes(id)||st.oss<it.price||!inSeason(it,today()))return false;st.oss-=it.price;st.owned.push(id);save();return true;},
     lives:()=>st.lives,
-    buyLife(){if(st.lives>=LIFE_MAX||st.oss<LIFE_PRICE)return false;st.oss-=LIFE_PRICE;st.lives++;save();return true;},
-    takeLives(){const n=st.lives;if(n){st.lives=0;save();}return n;},
+    lifePrice:()=>LIFE_PRICES[st.lives]||0,
+    buyLife(){const n=LIFE_PRICES[st.lives];if(!n||st.oss<n)return false;st.oss-=n;st.lives++;save();return true;},
+    useLife(){if(st.lives){st.lives--;save();}}, // só sai do estoque quando salva de verdade
     award(id,n){if(st.awards.includes(id))return false;st.awards.push(id);gain(n);save();return true;},
-    next(){return SHOP_ITEMS.filter(i=>!st.owned.includes(i.id)).sort((a,b)=>a.price-b.price)[0]||null;},
+    next(){return SHOP_ITEMS.filter(i=>!st.owned.includes(i.id)&&inSeason(i,today())).sort((a,b)=>a.price-b.price)[0]||null;},
     balance:()=>st.oss,last:()=>last,saved:()=>saved,
     reload(){if(!run)st=load();},snapshot:()=>JSON.parse(JSON.stringify(st))
   };
@@ -645,7 +655,8 @@ let W = 1280, H = 720, FLOOR = 590;
 let mode = 'menu', sound = false, audioCtx = null, last = 0, time = 0, travel = 0, dist = 0, dodges = 0;
 let speed = 340, spawnTimer = 0.6, enemies = [], particles = [], wallMarks = [], py = 0, vy = 0;
 let duckTime = 0, heldDuck = false, best = 0, flash = 0, shake = 0, previous = '';
-let boss = null, nextBoss = 1000;
+const BOSS_STEP = 1500; // metros entre um chefe e outro
+let boss = null, nextBoss = BOSS_STEP;
 let practiceBossId = 0;
 const BOSS_GOAL = 20;
 const JUMP_BUFFER_SECONDS = .14;
@@ -721,24 +732,9 @@ const BOSS_CATALOG = [
   }
 ];
 
-const LEVELS = [
-  {rank:{belt:'white',name:'Branca',color:'#fff8e9',degrees:0,label:'Branca · sem grau'},boss:BOSS_CATALOG[0]},
-  {rank:{belt:'white',name:'Branca',color:'#fff8e9',degrees:2,label:'Branca · 2 graus'},boss:BOSS_CATALOG[1]},
-  {rank:{belt:'white',name:'Branca',color:'#fff8e9',degrees:4,label:'Branca · 4 graus'},boss:BOSS_CATALOG[2]},
-  {rank:{belt:'blue',name:'Azul',color:'#397bd3',degrees:0,label:'Azul · sem grau'},boss:BOSS_CATALOG[3]},
-  {rank:{belt:'blue',name:'Azul',color:'#397bd3',degrees:2,label:'Azul · 2 graus'},boss:BOSS_CATALOG[4]},
-  {rank:{belt:'blue',name:'Azul',color:'#397bd3',degrees:4,label:'Azul · 4 graus'},boss:BOSS_CATALOG[5]},
-  {rank:{belt:'purple',name:'Roxa',color:'#8754bd',degrees:0,label:'Roxa · sem grau'},boss:BOSS_CATALOG[6]},
-  {rank:{belt:'purple',name:'Roxa',color:'#8754bd',degrees:2,label:'Roxa · 2 graus'},boss:BOSS_CATALOG[7]},
-  {rank:{belt:'purple',name:'Roxa',color:'#8754bd',degrees:4,label:'Roxa · 4 graus'},boss:BOSS_CATALOG[8]},
-  {rank:{belt:'brown',name:'Marrom',color:'#875431',degrees:0,label:'Marrom · sem grau'},boss:BOSS_CATALOG[9]},
-  {rank:{belt:'brown',name:'Marrom',color:'#875431',degrees:2,label:'Marrom · 2 graus'},boss:BOSS_CATALOG[10]},
-  {rank:{belt:'brown',name:'Marrom',color:'#875431',degrees:4,label:'Marrom · 4 graus'},boss:BOSS_CATALOG[11]},
-  {rank:{belt:'black',name:'Preta',color:'#17212d',degrees:0,label:'Preta'},boss:BOSS_CATALOG[12]}
-];
 // The current milestone stays active throughout its fight and victory animation.
 // nextBoss advances only after the existing 20-dodge victory timer completes.
-function currentLevel(){return Math.max(1,Math.floor(nextBoss/1000));}
+function currentLevel(){return Math.max(1,Math.floor(nextBoss/BOSS_STEP));}
 function getLevelConfig(level=currentLevel()){
   const parsed=Math.floor(Number(level));
   const index=Math.min(LEVELS.length,Math.max(1,Number.isNaN(parsed)?1:parsed))-1;
@@ -747,16 +743,25 @@ function getLevelConfig(level=currentLevel()){
 
 // Local progress is separate from the podium: reaching a distance is not a boss victory.
 // Older versions did not record individual wins, so no unlocks are inferred from scores.
-// Secret identities are rendered only after a real campaign encounter.
-const SECRET_BOSS_CATALOG=[
- {id:14,secret:true,name:'Criança de Franja com Faixa Laranja',title:'O ritmo inesperado',projectile:'music67',attackName:'Compasso 6 & 7',attackLabel:'números musicais',intro:'Seis, sete… acompanha o meu ritmo!',taunt:'Mudou o compasso. Continua comigo!',defeat:'Boa! Sua esquiva entrou no ritmo!',win:'Faltou um tempo! Bora tentar de novo?',tactic:'Siga a batida: em cima, embaixo, em cima. O intervalo é sempre igual.',gi:'#f3f0e6',hair:'#26242a',skin:'#c68d67',accent:'#ffac63',patch:'#ff9148',shape:.98,rank:{belt:'orange',name:'Laranja',color:'#ed7c2f',degrees:2,label:'Laranja · 2 graus'}},
- {id:15,secret:true,name:'El Manzine',title:'O dono da fornada',projectile:'pizza',attackName:'Fatia Suprema',attackLabel:'fatias de pizza',intro:'Mesa pronta. A próxima fatia é sua!',taunt:'Essa fornada não para!',defeat:'Passou no ponto! A casa respeita você.',win:'Essa fatia veio caprichada. Tenta outra!',tactic:'A massa no ar volta por trás. A pizza família pede pulo duplo.',gi:'#e9e9df',hair:'#292629',skin:'#c8936d',accent:'#edbc71',patch:'#ff9148',shape:1.08,rank:{belt:'unranked',name:'Secreto',color:null,degrees:0,label:'Chefe secreto',unknown:true}},
- {id:16,secret:true,name:'Lima Mãos de Tesoura',title:'Precisão de mestre',projectile:'scissors',attackName:'Corte Preciso',attackLabel:'tesouras',intro:'Na régua! Quero ver esse reflexo alinhado.',taunt:'O próximo corte vem na medida!',defeat:'Acabamento perfeito. Pode seguir!',win:'Quase! Vamos ajustar esse reflexo.',tactic:'As tesouras se cruzam e trocam de altura. Reaja só depois do cruzamento.',gi:'#dce6e9',hair:'#272b30',skin:'#bd8a68',accent:'#92d9df',patch:'#ff9148',shape:1.02,rank:{belt:'unranked',name:'Secreto',color:null,degrees:0,label:'Chefe secreto',unknown:true}},
- {id:17,secret:true,name:'Big Boss Ag',title:'Sempre alerta',projectile:'bone',attackName:'Estrutura de Gigante',attackLabel:'ossos estilizados',intro:'Sempre alerta, espartano. Firme nessa base!',taunt:'Essa estrutura aguenta mais um desafio!',defeat:'Base firme, espírito forte. Pode avançar!',win:'Vamos reconstruir essa esquiva. Mais uma!',tactic:'Três pisadas, três pulos. Quando ele correr em você, pulo duplo.',gi:'#7c8b65',hair:'#282c2d',skin:'#b77f60',accent:'#e2c081',patch:'#ffbd65',shape:1.24,rank:{belt:'unranked',name:'Secreto',color:null,degrees:0,label:'Chefe secreto',unknown:true}}
+// Os ids 14 a 17 já foram chefes secretos. O número é só a chave do progresso salvo: não mudar.
+const EXTRA_BOSS_CATALOG=[
+ {id:14,name:'Criança de Franja com Faixa Laranja',title:'O ritmo inesperado',projectile:'music67',attackName:'Compasso 6 & 7',attackLabel:'números musicais',intro:'Seis, sete… acompanha o meu ritmo!',taunt:'Mudou o compasso. Continua comigo!',defeat:'Boa! Sua esquiva entrou no ritmo!',win:'Faltou um tempo! Bora tentar de novo?',tactic:'Siga a batida: em cima, embaixo, em cima. O intervalo é sempre igual.',gi:'#f3f0e6',hair:'#26242a',skin:'#c68d67',accent:'#ffac63',patch:'#ff9148',shape:.98},
+ {id:15,name:'El Manzine',title:'O dono da fornada',projectile:'pizza',attackName:'Fatia Suprema',attackLabel:'fatias de pizza',intro:'Mesa pronta. A próxima fatia é sua!',taunt:'Essa fornada não para!',defeat:'Passou no ponto! A casa respeita você.',win:'Essa fatia veio caprichada. Tenta outra!',tactic:'A massa no ar volta por trás. A pizza família pede pulo duplo.',gi:'#e9e9df',hair:'#292629',skin:'#c8936d',accent:'#edbc71',patch:'#ff9148',shape:1.08},
+ {id:16,name:'Lima Mãos de Tesoura',title:'Precisão de mestre',projectile:'scissors',attackName:'Corte Preciso',attackLabel:'tesouras',intro:'Na régua! Quero ver esse reflexo alinhado.',taunt:'O próximo corte vem na medida!',defeat:'Acabamento perfeito. Pode seguir!',win:'Quase! Vamos ajustar esse reflexo.',tactic:'As tesouras se cruzam e trocam de altura. Reaja só depois do cruzamento.',gi:'#dce6e9',hair:'#272b30',skin:'#bd8a68',accent:'#92d9df',patch:'#ff9148',shape:1.02},
+ {id:17,name:'Big Boss Ag',title:'Sempre alerta',projectile:'bone',attackName:'Estrutura de Gigante',attackLabel:'ossos estilizados',intro:'Sempre alerta, espartano. Firme nessa base!',taunt:'Essa estrutura aguenta mais um desafio!',defeat:'Base firme, espírito forte. Pode avançar!',win:'Vamos reconstruir essa esquiva. Mais uma!',tactic:'Três pisadas, três pulos. Quando ele correr em você, pulo duplo.',gi:'#7c8b65',hair:'#282c2d',skin:'#b77f60',accent:'#e2c081',patch:'#ffbd65',shape:1.24}
 ];
-function bossById(id){return BOSS_CATALOG.find(b=>b.id===id)||SECRET_BOSS_CATALOG.find(b=>b.id===id)||null;}
-function bossRankFor(b){return b.secret?b.rank:getLevelConfig(b.id).rank;}
-function visibleBossCatalog(){return BOSS_CATALOG.concat(SECRET_BOSS_CATALOG.filter(b=>expansion.secretEncountered(b.id)));}
+function bossById(id){return BOSS_CATALOG.find(b=>b.id===id)||EXTRA_BOSS_CATALOG.find(b=>b.id===id)||null;}
+/* Ordem da campanha, da faixa branca à preta: [id do chefe, faixa, graus].
+   Para mudar alguém de lugar ou de faixa, basta mexer aqui. */
+const BELTS={white:['Branca','#fff8e9'],orange:['Laranja','#ed7c2f'],blue:['Azul','#397bd3'],purple:['Roxa','#8754bd'],brown:['Marrom','#875431'],black:['Preta','#17212d']};
+const CAMPAIGN=[[1,'white',0],[2,'white',2],[3,'white',4],[14,'orange',2],[4,'blue',0],[5,'blue',2],[15,'blue',3],[6,'blue',4],[7,'purple',0],[8,'purple',2],[16,'purple',3],[9,'purple',4],[10,'brown',0],[11,'brown',2],[12,'brown',4],[17,'black',0],[13,'black',0]];
+const LEVELS=CAMPAIGN.map(([id,belt,degrees])=>({rank:{belt,name:BELTS[belt][0],color:BELTS[belt][1],degrees,label:BELTS[belt][0]+(belt==='black'?'':degrees?' · '+degrees+(degrees>1?' graus':' grau'):' · sem grau')},boss:bossById(id)}));
+const BOSS_COUNT=LEVELS.length;
+const placeOf=id=>Math.max(1,CAMPAIGN.findIndex(c=>c[0]===id)+1); // 1 a 17
+const metersOf=id=>placeOf(id)*BOSS_STEP;
+function bossRankFor(b){return LEVELS[placeOf(b.id)-1].rank;}
+function visibleBossCatalog(){return LEVELS.map(l=>l.boss);}
+const bossesBeaten=()=>LEVELS.filter(l=>isBossUnlocked(l.boss.id)).length;
 
 const ACHIEVEMENT_CATALOG=[
  {id:'jump100',name:'Salto Centenário',desc:'Realize 100 saltos nas corridas.',reward:'jump-midnight',unit:'saltos'},
@@ -765,8 +770,8 @@ const ACHIEVEMENT_CATALOG=[
  {id:'firstVictory',name:'Primeira Vitória',desc:'Vença O Grande Vini na corrida pela primeira vez.',reward:'first-orange-band',unit:'vitória'},
  {id:'marathon',name:'Maratonista',desc:'Acumule 42.195 metros nas corridas.',reward:'marathon-red',unit:'m'},
  {id:'noFall3k',name:'Sem Cair',desc:'Alcance 3.000 m em uma corrida sem receber double leg.',reward:'clean-kneepads',unit:'m'},
- {id:'secretsFound',name:'Caçador de Segredos',desc:'Encontre todos os quatro chefes secretos.',reward:'secrets-loupe',unit:'encontros',secret:true},
- {id:'secretsWon',name:'Lenda Oculta',desc:'Vença os quatro chefes secretos nas corridas.',reward:'secrets-shadowgold',unit:'chefes',secret:true},
+ {id:'secretsFound',name:'Quarteto Especial',desc:'Encare a Criança de Franja, El Manzine, Lima e Big Boss Ag.',reward:'secrets-loupe',unit:'chefes'},
+ {id:'secretsWon',name:'Lenda Oculta',desc:'Vença a Criança de Franja, El Manzine, Lima e Big Boss Ag.',reward:'secrets-shadowgold',unit:'chefes'},
  {id:'veteran100',name:'Veterano da Legião',desc:'Complete 100 corridas, vencendo ou perdendo.',reward:'veteran-backshield',unit:'corridas'},
  {id:'perfectBoss',name:'Esquiva Perfeita',desc:'Vença um chefe na corrida sem receber um golpe.',reward:'perfect-bracelet',unit:'vitória'},
  {id:'revenge',name:'Revanche',desc:'Vença na corrida um chefe que já derrotou você.',reward:'revenge-black-band',unit:'vitória'},
@@ -780,31 +785,29 @@ const ACHIEVEMENT_CATALOG=[
  {id:'boss10',name:'Caçador de Chefões',desc:'Vença 10 chefes nas corridas, repetidos ou não.',oss:250,unit:'vitórias'},
  {id:'coins2k',name:'Cofre da Academia',desc:'Pegue 2.000 Oss na pista.',oss:300,unit:'Oss'},
  {id:'dist150k',name:'Volta ao Mundo',desc:'Acumule 150 km nas corridas.',oss:800,unit:'m'},
+ {id:'legion17',name:'Legião Completa',desc:'Vença cada um dos 17 chefões pelo menos uma vez.',oss:1000,unit:'chefes'},
  {id:'power25',name:'Arsenal Espartano',desc:'Use 25 especiais.',reward:'arsenal-gladiator',unit:'especiais'},
- {id:'allPowers',name:'Coleção Completa',desc:'Use os 6 especiais diferentes.',reward:'collection-medal',unit:'tipos'},
+ {id:'allPowers',name:'Coleção Completa',desc:'Use os 6 especiais da academia.',reward:'collection-medal',unit:'tipos'},
  {id:'ko400',name:'Strike!',desc:'Derrube 400 faixas brancas com especiais.',reward:'strike-flame',unit:'derrubados'},
  {id:'close100',name:'Por um Fio',desc:'Escape no limite 100 vezes.',reward:'edge-star',unit:'escapadas'},
  {id:'dodge100run',name:'Intocável',desc:'Desvie de 100 golpes em uma só corrida.',reward:'untouchable-halo',unit:'esquivas'},
  {id:'run5k',name:'Cinco Mil na Veia',desc:'Chegue a 5.000 m em uma corrida.',reward:'fivek-ninja',unit:'m'}
 ];
 function achievementById(id){return ACHIEVEMENT_CATALOG.find(a=>a.id===id)||null;}
-function achievementVisible(a){return !a.secret||SECRET_BOSS_CATALOG.every(b=>expansion.secretEncountered(b.id));}
+function achievementVisible(a){return !!a;}
 
 /* Spartan Run v0.10 — persistent progression, isolated from rendering and physics.
- * Only accepted campaign actions contribute to counters. A genuine Maui victory
- * in practice contributes solely to his five-win secret encounter requirement.
+ * Only accepted campaign actions contribute to counters. Practice never counts.
  */
 const EXPANSION_STORAGE_KEY='whitebelts.expansion.v1';
 /* Metas simples: contador e valor. Contadores novos começam do zero para quem já jogava. */
 const POWER_KEYS=['horse','legion','belt','oss','giant','roll'];
-const GOALS={power5:['powers',5],runs25:['runs',25],dodge500:['dodges',500],double200:['doubles',200],slide200:['slides',200],glide100:['glides',100],saved10:['saved',10],boss10:['bossWins',10],coins2k:['coins',2000],dist150k:['distance',150000],power25:['powers',25],allPowers:['powerKinds',6],ko400:['kos',400],close100:['close',100],dodge100run:['bestDodges',100],run5k:['bestRun',5000]};
+const GOALS={power5:['powers',5],runs25:['runs',25],dodge500:['dodges',500],double200:['doubles',200],slide200:['slides',200],glide100:['glides',100],saved10:['saved',10],boss10:['bossWins',10],legion17:['bossKinds',17],coins2k:['coins',2000],dist150k:['distance',150000],power25:['powers',25],allPowers:['powerKinds',6],ko400:['kos',400],close100:['close',100],dodge100run:['bestDodges',100],run5k:['bestRun',5000]};
 const EXPANSION_ACHIEVEMENT_IDS=['jump100','supreme','runner20k','firstVictory','marathon','noFall3k','secretsFound','secretsWon','veteran100','perfectBoss','revenge',...Object.keys(GOALS)];
 function createExpansionProgress(storage,options={}){
-  const secretIds=[14,15,16,17],counterKeys=['runs','defeats','jumps','distance','playSeconds','doubleLegs','coins','dodges','doubles','glides','slides','kos','close','powers','saved','bought','bestDodges','bestRun',...POWER_KEYS.map(k=>'p_'+k)];
+  const secretIds=[14,15,16,17],counterKeys=['runs','defeats','jumps','distance','playSeconds','doubleLegs','coins','dodges','doubles','glides','slides','kos','close','powers','saved','bought','bestDodges','bestRun',...POWER_KEYS.map(k=>'p_'+k),'p_sleigh'];
   const achievementIds=EXPANSION_ACHIEVEMENT_IDS.slice(),key=options.key||EXPANSION_STORAGE_KEY;
-  const limit=1e12,random=typeof options.random==='function'?options.random:Math.random;
-  const probability=Math.max(0,Math.min(.2,Number.isFinite(options.randomProbability)?options.randomProbability:.2));
-  const interval=Math.max(120,Number.isFinite(options.randomInterval)?options.randomInterval:120);
+  const limit=1e12;
   const instanceId=String(options.instanceId||('session-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)));
   let runSequence=0,active=null,events=[],persistent=true,writable=true,dirty=false;
   const clone=value=>JSON.parse(JSON.stringify(value));
@@ -826,19 +829,8 @@ function createExpansionProgress(storage,options={}){
     data.maxCleanDistance=number(raw.maxCleanDistance);
     data.lastSecretAt=number(raw.lastSecretAt);data.lastSecretId=secretIds.includes(raw.lastSecretId)?raw.lastSecretId:0;
     data.unlockSequence=number(raw.unlockSequence,true);
-    const queued=new Set();
-    if(Array.isArray(raw.pending))for(const p of raw.pending){
-      if(!p||!secretIds.includes(p.id)||queued.has(p.id)||!data.secrets[p.id].unlocked||data.secrets[p.id].encountered)continue;
-      queued.add(p.id);const order=number(p.order,true)||data.secrets[p.id].order||++data.unlockSequence;
-      data.pending.push({id:p.id,order,originRun:typeof p.originRun==='string'?p.originRun.slice(0,160):'',mode:p.mode==='nextMilestone'?'nextMilestone':'next',milestone:Math.max(1000,number(p.milestone,true)||1000)});
-      data.secrets[p.id].order=order;
-    }
-    // A valid unlocked secret must never be orphaned if a save was interrupted.
-    for(const id of secretIds){const s=data.secrets[id];if(s.unlocked&&!s.encountered&&!queued.has(id)){
-      s.order=s.order||++data.unlockSequence;data.pending.push({id,order:s.order,originRun:'',mode:'next',milestone:1000});
-    }}
     data.unlockSequence=Math.max(data.unlockSequence,...secretIds.map(id=>data.secrets[id].order),0);
-    data.pending.sort((a,b)=>a.order-b.order||a.id-b.id);return data;
+    return data;
   }
   function read(){
     let raw;try{raw=storage.getItem(key);}catch{return {data:blank(),writable:false};}
@@ -853,7 +845,7 @@ function createExpansionProgress(storage,options={}){
     const accepted=Math.min(limit-state.counters[field],number(amount,field!=='distance'&&field!=='playSeconds'));
     if(accepted<=0)return;state.counters[field]+=accepted;counterDelta[field]+=accepted;dirty=true;
   }
-  const totals=c=>({...c,bossWins:Object.values(state.wins).reduce((a,b)=>a+b,0),powerKinds:POWER_KEYS.filter(k=>c['p_'+k]>0).length});
+  const totals=c=>({...c,bossWins:Object.values(state.wins).reduce((a,b)=>a+b,0),bossKinds:Object.values(state.wins).filter(n=>n>0).length,powerKinds:POWER_KEYS.filter(k=>c['p_'+k]>0).length});
   function count(field,n=1){if(!active||active.practice||!counterKeys.includes(field)){if(field!=='bought')return false;}increment(field,n);if(checkAchievements())flush();return true;}
   function record(field,value){if(!active||active.finished||active.practice)return false;const d=number(value,true)-state.counters[field];if(d>0){increment(field,d);if(checkAchievements())flush();}return true;}
   /* Golpe absorvido por uma vida extra: conta como queda, mas a corrida segue. */
@@ -877,19 +869,6 @@ function createExpansionProgress(storage,options={}){
     const all=totals(c);for(const id in GOALS)if(all[GOALS[id][0]]>=GOALS[id][1])grant(id,emit);
     return state.achievements.length>before;
   }
-  function unlock(id,placement='next'){
-    const secret=state.secrets[id];if(secret.unlocked)return false;
-    secret.unlocked=true;secret.order=++state.unlockSequence;
-    const currentMilestone=active?.encounter?.milestone||2000;
-    state.pending.push({id,order:secret.order,originRun:active?.id||'',mode:placement,milestone:placement==='nextMilestone'?currentMilestone+1000:1000});
-    state.pending.sort((a,b)=>a.order-b.order||a.id-b.id);dirty=true;return true;
-  }
-  function checkUnlocks(){
-    if(state.counters.runs>=25)unlock(14);
-    if(state.counters.defeats>=30)unlock(15);
-    if((state.wins[2]||0)>=5)unlock(16,active&&!active.finished&&!active.practice?'nextMilestone':'next');
-    if(state.counters.doubleLegs>=15)unlock(17);
-  }
   function mergeFacts(target,source){
     target.achievements=[...new Set([...target.achievements,...source.achievements])];
     target.bossDefeats=[...new Set([...target.bossDefeats,...source.bossDefeats])].sort((a,b)=>a-b);
@@ -900,9 +879,6 @@ function createExpansionProgress(storage,options={}){
       a.unlocked=a.unlocked||b.unlocked;a.encountered=a.encountered||b.encountered;a.defeated=a.defeated||b.defeated;
       a.order=a.order&&b.order?Math.min(a.order,b.order):a.order||b.order;
     }
-    const map=new Map(target.pending.map(item=>[item.id,item]));
-    for(const item of source.pending){const previous=map.get(item.id);if(!previous||item.order<previous.order)map.set(item.id,clone(item));}
-    target.pending=[...map.values()].filter(item=>!target.secrets[item.id].encountered).sort((a,b)=>a.order-b.order||a.id-b.id);
   }
   function compose(remote){
     const merged=clone(remote);
@@ -918,7 +894,7 @@ function createExpansionProgress(storage,options={}){
   }
   function flush(){
     const current=read();if(!writable||!current.writable){writable=false;persistent=false;return false;}
-    const merged=compose(current.data);state=merged;checkUnlocks();checkAchievements(false);
+    const merged=compose(current.data);state=merged;checkAchievements(false);
     try{storage.setItem(key,JSON.stringify(state));baseline=clone(state);counterDelta=Object.fromEntries(counterKeys.map(k=>[k,0]));winDelta={};dirty=false;persistent=true;return true;}
     catch{persistent=false;return false;}
   }
@@ -928,7 +904,7 @@ function createExpansionProgress(storage,options={}){
     const merged=compose(current.data),newBase=clone(current.data);
     for(const field of counterKeys)newBase.counters[field]=Math.max(current.data.counters[field],baseline.counters[field]);
     for(let id=1;id<=17;id++){const value=Math.max(current.data.wins[id]||0,baseline.wins[id]||0);if(value)newBase.wins[id]=value;}
-    mergeFacts(newBase,baseline);baseline=newBase;state=merged;checkUnlocks();checkAchievements(false);return true;
+    mergeFacts(newBase,baseline);baseline=newBase;state=merged;checkAchievements(false);return true;
   }
   function beginRun(config={}){
     if(active&&!active.finished)finishRun({outcome:'abandon'});
@@ -952,28 +928,9 @@ function createExpansionProgress(storage,options={}){
       if(active.practiceBossId&&normalBossId!==active.practiceBossId)return normalBossId;
       const entry={id:normalBossId,milestone:meters,won:false};active.encounters[key]=entry;active.encounter=entry;return normalBossId;
     }
-    sync();let selected=normalBossId;
-    // The final and every later/clamped final milestone are always untouched.
-    if(meters>=1000&&meters<13000&&normalBossId!==13){
-      const pending=state.pending.find(item=>{
-        if(state.secrets[item.id].encountered)return false;
-        if(item.originRun!==active.id)return meters>=1000;
-        return item.mode==='nextMilestone'&&meters>=item.milestone;
-      });
-      if(pending)selected=pending.id;
-      else if(state.counters.playSeconds-state.lastSecretAt>=interval){
-        let candidates=secretIds.filter(id=>state.secrets[id].encountered);
-        if(candidates.length>1)candidates=candidates.filter(id=>id!==state.lastSecretId);
-        const roll=Number(random());
-        if(candidates.length&&Number.isFinite(roll)&&roll>=0&&roll<probability){
-          const indexRoll=Number(random()),index=Number.isFinite(indexRoll)?Math.max(0,Math.min(candidates.length-1,Math.floor(indexRoll*candidates.length))):0;
-          selected=candidates[index];
-        }
-      }
-    }
+    sync();const selected=normalBossId;
     if(secretIds.includes(selected)){
       const secret=state.secrets[selected];secret.unlocked=true;secret.encountered=true;
-      state.pending=state.pending.filter(item=>item.id!==selected);
       state.lastSecretAt=state.counters.playSeconds;state.lastSecretId=selected;dirty=true;checkAchievements();
     }
     const entry={id:selected,milestone:meters,won:false};active.encounters[key]=entry;active.encounter=entry;flush();return selected;
@@ -981,14 +938,14 @@ function createExpansionProgress(storage,options={}){
   function bossVictory(id){
     if(!validBoss(id)||!active||active.finished||!active.encounter||active.encounter.id!==id||active.encounter.won)return false;
     active.encounter.won=true;
-    if(active.practice){if(id!==2)return false;incrementWin(2);checkUnlocks();flush();return true;}
+    if(active.practice){return false;}
     incrementWin(id);
     if(secretIds.includes(id)){
       const secret=state.secrets[id],first=!secret.defeated;secret.unlocked=true;secret.encountered=true;secret.defeated=true;dirty=true;
       if(first)events.push({type:'secret-win',id});
     }
     if(!active.encounter.hit)grant('perfectBoss');if(state.bossDefeats.includes(id))grant('revenge');
-    checkUnlocks();checkAchievements();flush();return true;
+    checkAchievements();flush();return true;
   }
   function finishRun({outcome='abandon',doubleLeg=false,killerBossId=null}={}){
     if(!active||active.finished)return false;
@@ -999,19 +956,19 @@ function createExpansionProgress(storage,options={}){
       increment('defeats');if(doubleLeg===true){increment('doubleLegs');active.doubleLegs++;}
       if(validBoss(killerBossId)&&!state.bossDefeats.includes(killerBossId)){state.bossDefeats.push(killerBossId);dirty=true;}
     }
-    checkUnlocks();checkAchievements();flush();return true;
+    checkAchievements();flush();return true;
   }
   function achievementProgress(id){
     const c=state.counters,found=secretIds.filter(s=>state.secrets[s].encountered).length,won=secretIds.filter(s=>state.secrets[s].defeated).length;
     const values={jump100:[c.jumps,100],supreme:[(state.wins[13]||0)>0?1:0,1],runner20k:[c.distance,20000],firstVictory:[(state.wins[1]||0)>0?1:0,1],marathon:[c.distance,42195],noFall3k:[state.maxCleanDistance,3000],secretsFound:[found,4],secretsWon:[won,4],veteran100:[c.runs,100],perfectBoss:[state.achievements.includes('perfectBoss')?1:0,1],revenge:[state.achievements.includes('revenge')?1:0,1]};
     if(GOALS[id])values[id]=[totals(c)[GOALS[id][0]],GOALS[id][1]];
     if(!values[id])return null;const [value,goal]=values[id];
-    return {id,value:Math.min(goal,Math.max(0,value)),goal,complete:state.achievements.includes(id),visible:!['secretsFound','secretsWon'].includes(id)||found===4};
+    return {id,value:Math.min(goal,Math.max(0,value)),goal,complete:state.achievements.includes(id),visible:true};
   }
   function snapshot(){return {...clone(state),persistence:persistent,activeRun:active?{practice:active.practice,finished:active.finished,distance:active.distance}:null};}
   // Seed only verifiable wins. Historical distance/jumps/plays remain unknown.
   for(const id of legacyWins)if(!(state.wins[id]>0)){state.wins[id]=1;dirty=true;}
-  checkUnlocks();checkAchievements(false);
+  checkAchievements(false);
   if(dirty&&writable)flush();
   return {beginRun,tick,jump,count,record,tookHit,selectEncounter,bossVictory,finishRun,flush,sync,snapshot,achievementProgress,
     hasAchievement:id=>state.achievements.includes(id),secretEncountered:id=>secretIds.includes(id)&&state.secrets[id].encountered,
@@ -1108,8 +1065,8 @@ COSMETICS.push(
  {id:'first-orange-band',slot:'headwear',value:'orange_band',name:'Faixa da Primeira Vitória',achievement:'firstVictory',color:'#e88038',desc:'Uma faixa de cabeça laranja para celebrar o começo da jornada.'},
  {id:'marathon-red',slot:'gi',value:'red',name:'Vermelho Maratonista',achievement:'marathon',color:'#bd4540',desc:'Kimono vermelho de quem já percorreu uma maratona no tatame.'},
  {id:'clean-kneepads',slot:'accessory',value:'kneepads',name:'Joelheiras da Base',achievement:'noFall3k',color:'#678ca5',desc:'Joelheiras esportivas para celebrar seus 3.000 metros sem cair.'},
- {id:'secrets-loupe',slot:'accessory',value:'loupe',name:'Insígnia do Explorador',achievement:'secretsFound',color:'#edc773',desc:'Uma lupa dourada: você encontrou cada segredo da legião.'},
- {id:'secrets-shadowgold',slot:'gi',value:'shadowgold',name:'Kimono da Lenda Oculta',achievement:'secretsWon',color:'#bfa46a',desc:'Preto com detalhes dourados, reservado a quem venceu os quatro secretos.'},
+ {id:'secrets-loupe',slot:'accessory',value:'loupe',name:'Insígnia do Explorador',achievement:'secretsFound',color:'#edc773',desc:'Uma lupa dourada: você encarou o quarteto especial.'},
+ {id:'secrets-shadowgold',slot:'gi',value:'shadowgold',name:'Kimono da Lenda Oculta',achievement:'secretsWon',color:'#bfa46a',desc:'Preto com detalhes dourados, reservado a quem venceu os quatro especiais.'},
  {id:'veteran-backshield',slot:'accessory',value:'backshield',name:'Escudo do Veterano',achievement:'veteran100',color:'#cf9452',desc:'Um escudo espartano nas costas, conquistado em 100 corridas.'},
  {id:'perfect-bracelet',slot:'accessory',value:'bracelet',name:'Pulseira do Campeão',achievement:'perfectBoss',color:'#efc270',desc:'Um detalhe dourado pela sua esquiva perfeita contra um chefe.'},
  {id:'revenge-black-band',slot:'headwear',value:'black_band',name:'Faixa da Superação',achievement:'revenge',color:'#324251',desc:'Faixa de cabeça preta: você superou quem antes encerrou sua corrida.'}
@@ -1117,12 +1074,10 @@ COSMETICS.push(
 COSMETICS.push(...SHOP_ITEMS);
 function cosmeticVisible(item){
  if(!item)return false;
- if(item.boss>13)return expansion.secretEncountered(item.boss);
- if(item.achievement)return achievementVisible(achievementById(item.achievement));
- return true;
+ return !item.price||economy.owns(item.id)||inSeason(item);
 }
 function cosmeticUnlockText(item){
- if(item.price)return cosmeticUnlocked(item)?'Comprado na loja':item.price+' Oss. Você tem '+economy.balance().toLocaleString('pt-BR')+'.';
+ if(item.price)return cosmeticUnlocked(item)?'Comprado na loja':(item.special?'Só até 31 de dezembro · ':'')+'Você tem '+economy.balance().toLocaleString('pt-BR')+' Oss';
  if(item.achievement){const a=achievementById(item.achievement);return (cosmeticUnlocked(item)?'Conquista: ':'Conclua: ')+a.name;}
  if(item.boss){const b=bossById(item.boss);return cosmeticUnlocked(item)?'Conquistado ao vencer '+b.name:'Vença '+b.name+' na corrida para liberar.';}
  return 'Disponível desde o início';
@@ -1297,7 +1252,7 @@ function selectCosmetic(id){
  $('cosmetic-unlock').textContent=cosmeticUnlockText(item);
  const forSale=item.price&&!unlocked,canBuy=forSale&&economy.balance()>=item.price;
  $('cosmetic-equip').disabled=forSale?!canBuy:!unlocked||equipped;
- $('cosmetic-equip').textContent=forSale?(canBuy?'Comprar por '+item.price:'Faltam '+(item.price-economy.balance())):!unlocked?'Bloqueado':equipped?'Equipado':'Equipar';
+ $('cosmetic-equip').textContent=forSale?(canBuy?'Comprar por '+item.price.toLocaleString('pt-BR'):'Faltam '+(item.price-economy.balance()).toLocaleString('pt-BR')):!unlocked?'Bloqueado':equipped?'Equipado':'Equipar';
  $('wardrobe-preview-label').textContent=forSale?'Provando antes de comprar':!unlocked?'Prévia · item bloqueado':equipped?'Seu visual atual':'Prévia do item';
  $('wardrobe-status').textContent='';
  $('wardrobe-avatar').setAttribute('aria-label','Seu espartano usando '+item.name+(unlocked?'':', prévia de item bloqueado'));
@@ -1314,7 +1269,7 @@ function renderWardrobeItems(){
   const copy=document.createElement('span'),name=document.createElement('strong'),status=document.createElement('small');
   name.textContent=item.name;
   if(item.price&&!unlocked)button.dataset.price='1';
-  status.textContent=item.price&&!unlocked?item.price.toLocaleString('pt-BR'):equipped?'Equipado':unlocked?'Disponível':item.achievement?'Conquista':item.boss>13?'Chefe':'Chefe '+item.boss;
+  status.textContent=item.price&&!unlocked?item.price.toLocaleString('pt-BR'):equipped?'Equipado':unlocked?'Disponível':item.achievement?'Conquista':'Chefe '+placeOf(item.boss);
   copy.append(name,status);button.append(icon,copy);button.onclick=()=>selectCosmetic(item.id);list.append(button);
  }
  selectCosmetic(selectedCosmeticId);
@@ -1328,7 +1283,7 @@ function drainExpansionEvents(){
  const events=expansion.drainEvents();
  for(const event of events){
   if(event.type==='secret-win')celebrateCosmeticReward(event.id);
-  if(event.type==='achievement'){const a=achievementById(event.id);if(a&&a.oss)missionToastQueue.push(a.name+'  +'+a.oss+' Oss');else if(a)queueCosmeticReward(cosmeticById(a.reward));}
+  if(event.type==='achievement'){const a=achievementById(event.id);if(a&&a.oss)missionToastQueue.push(a.name+'  +'+a.oss.toLocaleString('pt-BR')+' Oss');else if(a)queueCosmeticReward(cosmeticById(a.reward));}
  }
  payAwards();
  if(events.length){refreshPlayerIdentity();refreshRewardSummary();}
@@ -1362,7 +1317,7 @@ function renderAchievements(){
   const fill=document.createElement('i');fill.style.width=Math.min(100,p.value/p.goal*100)+'%';meter.append(fill);
   const total=document.createElement('div');total.className='achievement-total';const numeric=document.createElement('span'),status=document.createElement('strong');
   numeric.textContent=Math.floor(Math.min(p.value,p.goal)).toLocaleString('pt-BR')+' / '+p.goal.toLocaleString('pt-BR')+' '+a.unit;status.textContent=earned?'Concluída':'';total.append(numeric,status);copy.append(meter,total);
-  if(!item){const pay=document.createElement('span');pay.className='achievement-reward plain';pay.textContent=(earned?'Recebido: ':'Prêmio: ')+a.oss+' Oss';card.append(icon,copy,pay);list.append(card);continue;}
+  if(!item){const pay=document.createElement('span');pay.className='achievement-reward plain';pay.textContent=(earned?'Recebido: ':'Prêmio: ')+a.oss.toLocaleString('pt-BR')+' Oss';card.append(icon,copy,pay);list.append(card);continue;}
   const reward=document.createElement('button');reward.type='button';reward.className='achievement-reward';reward.textContent=(earned?'Ver prêmio: ':'Prêmio: ')+item.name;reward.setAttribute('aria-label','Ver '+item.name+' no guarda-roupa');reward.onclick=()=>{closeAchievements();openWardrobe();selectWardrobeCategory(item.slot);selectCosmetic(item.id);};
   card.append(icon,copy,reward);list.append(card);
  }
@@ -1540,7 +1495,7 @@ renderTraining();
 
 function ossIconEl(){const c=document.createElement('canvas');c.width=c.height=132;c.setAttribute('aria-hidden','true');onCanvas(c,()=>{ctx.scale(132/64,132/64);for(const [x,y] of [[20,42],[44,42],[32,26]])ctx.drawImage(ossBitmap(),x-17,y-17,34,34);});return c;}
 /* Loja: o que falta comprar primeiro, com os especiais na frente e do mais barato ao mais caro. */
-function shopList(){const r=i=>(economy.owns(i.id)?2:i.special?0:1);return COSMETICS.filter(i=>i.price).sort((a,b)=>r(a)-r(b)||a.price-b.price);}
+function shopList(){const r=i=>(economy.owns(i.id)?2:i.special?0:1);return COSMETICS.filter(i=>i.price&&cosmeticVisible(i)).sort((a,b)=>r(a)-r(b)||a.price-b.price);}
 
 
 /*==== ARQUIVO: play.js ====*/
@@ -1570,7 +1525,7 @@ function setHUD(){
   $('best').textContent = best.toLocaleString('pt-BR')+' m';
   $('dodges').textContent = dodges;
   $('next-boss').textContent = nextBoss.toLocaleString('pt-BR')+' m';
-  $('route-fill').style.width = Math.max(0,Math.min(100,(dist-(nextBoss-1000))/10))+'%';
+  $('route-fill').style.width = Math.max(0,Math.min(100,(dist-(nextBoss-BOSS_STEP))/BOSS_STEP*100))+'%';
 }
 setHUD();
 
@@ -1609,9 +1564,9 @@ function start(practiceId=0){
   missionToastTime=0;missionToastQueue=[];$('mission-toast').hidden=true;
   clearRecordForm();
   mode = 'running'; time = 0; travel = 0; dist = 0; dodges = 0; speed = 405; met={}; resetAir(); resetDirector(); rings=[]; resetPower(); cine=null; resetLives();
-  enemies = []; particles = []; wallMarks = []; py = 0; vy = 0; duckTime = 0; flash = 0; shake = 0; previous = ''; boss = null; nextBoss = 1000; updateBossHUD();
+  enemies = []; particles = []; wallMarks = []; py = 0; vy = 0; duckTime = 0; flash = 0; shake = 0; previous = ''; boss = null; nextBoss = BOSS_STEP; updateBossHUD();
   $('overlay').hidden = true; $('stage').classList.add('playing'); setPauseIcon(false); setHUD(); resetPressedUI(); beep(620,.08);
-  if(practiceBossId){nextBoss=practiceBossId<=13?practiceBossId*1000:1000;beginBoss();}
+  if(practiceBossId){nextBoss=metersOf(practiceBossId);beginBoss();}
   return true;
 }
 
@@ -1645,6 +1600,8 @@ function stepCountdown(dt){
   }
 }
 
+/* Faltou pouco? Mostra o quanto, para dar vontade de tentar de novo. */
+function nearMiss(){const m=Math.ceil(nextBoss-dist);return practiceBossId||m>500||m<1?'':' Faltavam só '+m+' m para encarar '+getLevelConfig().boss.name+'!';}
 let duckAt=-9,jumpAt=-9,lesson='',lessonOn=false,koHold=0,overAt=-9999,koT=0,koEnemy=null;
 function lose(enemy){
   if(saveLife(enemy))return;
@@ -1660,8 +1617,8 @@ function lose(enemy){
   const record = place === 1;
   setHUD();
   beep(110,.22,'sawtooth',.07);
-  const bossMessage=enemy.grade?`${boss.name}: “${boss.win}” ${boss.phaseDodged}/${goalOf(boss)} esquivas${boss.id===13?' na fase '+boss.combatPhase+'/3':''}. ${enemy.type==='tall'?'Golpe alto e largo pede pulo duplo.':enemy.type==='long'?'Golpe comprido pede pulo duplo segurando, para planar.':enemy.type==='back'?'Esse voltou por trás. Pule quando a esquerda piscar.':enemy.type==='low'?'Pule os ataques baixos.':'Abaixe e segure para os ataques altos.'}`:defeatText(enemy);
-  showOverlay(practiceBossId?'Treino livre':record?'Novo recorde!':place?'Novo lugar no pódio!':'Fim do treino',enemy.grade?'Mais uma tentativa?':DEFEAT[enemy.type][0],bossMessage,practiceBossId?'Treinar de novo':'Tentar de novo',practiceBossId?dodges+' esquivas · treino livre':points+' m · '+dodges+' esquivas');
+  const bossMessage=enemy.grade?`${boss.name}: “${boss.win}” ${boss.phaseDodged}/${goalOf(boss)} esquivas${boss.id===13?' na fase '+boss.combatPhase+'/3':''}. ${enemy.type==='tall'?'Golpe alto e largo pede pulo duplo.':enemy.type==='long'?'Golpe comprido pede pulo duplo segurando, para planar.':enemy.type==='back'?'Esse voltou por trás. Pule quando a esquerda piscar.':enemy.type==='low'?'Pule os ataques baixos.':'Abaixe e segure para os ataques altos.'}`:defeatText(enemy)+nearMiss();
+  showOverlay(practiceBossId?'Treino livre':record?'Novo recorde!':place?'Novo lugar no pódio!':'Fim do treino',enemy.grade?'Mais uma tentativa?':DEFEAT[enemy.type][0],bossMessage,practiceBossId?'Treinar de novo':'Tentar de novo',practiceBossId?dodges+' esquivas · treino livre':points.toLocaleString('pt-BR')+' m · '+dodges+' esquivas');
   if(place)offerRecordName(place);else clearRecordForm();
   $('record-form').classList.toggle('skip',!!playerProfile.name||points<250);
 }
@@ -1800,7 +1757,7 @@ function emitDust(x,y,n,color){
   for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-.5)*180,vy:-40-Math.random()*120,life:.35+Math.random()*.25,r:2+Math.random()*4,color});
 }
 
-// Thirteen fixed encounters. Ordinary bosses take 20 dodges; the final has 3 x 20.
+// Dezessete encontros fixos (CAMPAIGN em rules.js). O último tem três fases.
 const FINAL_PHASES = [
   {name:'O Sensei',line:'Você chegou até aqui. Agora me mostre se merece a faixa preta.'},
   {name:'O Mestre da Legião',line:'Cada mestre deixou uma lição. Agora encare a legião inteira!'},
@@ -1824,7 +1781,7 @@ function updateBossHUD(){
   panel.classList.toggle('victory',won);
   panel.classList.toggle('has-phases',boss.id===13);
   panel.style.setProperty('--boss-accent',boss.accent);
-  $('boss-kicker').textContent=won?'CHEFÃO SUPERADO!':`${practiceBossId?'TREINO LIVRE':boss.secret?'ENCONTRO SECRETO':'CHEFÃO '+String(boss.id).padStart(2,'0')} · ${nextBoss.toLocaleString('pt-BR')} M`;
+  $('boss-kicker').textContent=won?'CHEFÃO SUPERADO!':`${practiceBossId?'TREINO LIVRE':'CHEFÃO '+placeOf(boss.id)+' DE '+BOSS_COUNT} · ${nextBoss.toLocaleString('pt-BR')} M`;
   $('boss-name').textContent=boss.name;paintBossFace(boss);
   $('boss-detail').textContent=won?'Respeito conquistado!':boss.phase==='intro'||between?bossPhaseName()+' · prepare-se':bossPhaseName();
   $('boss-progress').textContent=boss.phaseDodged+' / '+goalOf(boss);
@@ -1838,7 +1795,7 @@ function updateBossHUD(){
 function beginBoss(){
   const style=chooseBoss();
   if(practiceBossId&&(style.id!==practiceBossId||!isBossUnlocked(practiceBossId)))return false;
-  boss={...style,round:nextBoss/1000,phase:'intro',combatPhase:1,timer:3.3,cooldown:0,deflected:0,phaseDodged:0,thrown:0,phaseThrown:0,windup:0,kind:'low',throwFlash:0,effectTime:0,speech:style.intro,speechTimer:3.3,plan:null,move:null,moveN:0,queue:[],away:0,back:0,lastType:'',said:'',lastArrival:-Infinity,taunted:false,landed:false};showBossSplash(style);
+  boss={...style,round:nextBoss/BOSS_STEP,phase:'intro',combatPhase:1,timer:3.3,cooldown:0,deflected:0,phaseDodged:0,thrown:0,phaseThrown:0,windup:0,kind:'low',throwFlash:0,effectTime:0,speech:style.intro,speechTimer:3.3,plan:null,move:null,moveN:0,queue:[],away:0,back:0,lastType:'',said:'',lastArrival:-Infinity,taunted:false,landed:false};showBossSplash(style);
   enemies=[];dist=nextBoss;travel=dist*20;shake=.25;resetPressedUI();py=0;vy=0;
   updateBossHUD();setHUD();beep(150,.27,'triangle',.09);
 }
@@ -1850,7 +1807,7 @@ function finishBossPhase(){
     py=0;vy=0;resetPressedUI();shake=.22;emitDust(bossX(),FLOOR-185,28,b.accent);beep(450,.20,'triangle',.07);
   }else{
     b.phase='victory';b.timer=3.3;b.speech=b.defeat;b.speechTimer=3.3;
-    const again=b.id>13?expansion.secretDefeated(b.id):defeatedBosses.has(b.id);
+    const again=isBossUnlocked(b.id);
     if(recordBossVictory(b))celebrateCosmeticReward(b.id);bossPay(economy.boss(!again));
     feedStats();expansion.bossVictory(b.id);if(b.id===13)expansion.finishRun({outcome:'complete'});drainExpansionEvents();
     shake=.22;emitDust(bossX(),FLOOR-170,36,'#ffce79');beep(990,.22,'triangle',.08);checkTraining();
@@ -1866,7 +1823,7 @@ function completeBossRun(){
     clearRecordForm();showOverlay('Treino concluído',b.id===13?'Você venceu as três fases!':'Chefão superado!',b.defeat,'Treinar de novo',`${b.deflected} esquivas · treino livre`);
   }else{
     const place=recordRun(Math.floor(dist));
-    showOverlay('Legião completa','Você superou os 13 chefões!',b.defeat,'Jogar de novo',`${Math.floor(dist).toLocaleString('pt-BR')} m · ${dodges} esquivas`);
+    showOverlay('Legião completa','Você superou os 17 chefões!',b.defeat,'Jogar de novo',`${Math.floor(dist).toLocaleString('pt-BR')} m · ${dodges} esquivas`);
     if(place)offerRecordName(place);
   }
   setHUD();
@@ -1882,7 +1839,7 @@ function updateBoss(dt){
     b.timer-=dt;
     if(b.timer<=0){
       if(practiceBossId||b.id===13){completeBossRun();return;}
-      nextBoss+=1000;boss=null;enemies=[];resetDirector(1.5);updateBossHUD();
+      nextBoss+=BOSS_STEP;boss=null;enemies=[];resetDirector(1.5);updateBossHUD();
     }return;
   }
   const goal=goalOf(b);b.back=Math.max(0,b.back-dt);
@@ -1904,12 +1861,14 @@ function updateBoss(dt){
   }
   enemies=enemies.filter(e=>!e.hit&&(e.dir>0?e.out||e.x<W+160:threatBox(e).r>-130));
 }
+/* Quanto o jogo já apertou: 0 até o 3º chefe, 1 no último. */
+const grind=()=>practiceBossId?0:clamp((currentLevel()-3)/(BOSS_COUNT-3));
 function update(dt){
   if(mode!=='running')return;
   jumpBuffer=Math.max(0,jumpBuffer-dt);
   time += dt;
   expansion.tick({distance:0,seconds:dt});drainExpansionEvents();
-  speed = Math.min(590, 405 + time*2.7);
+  speed = Math.min(590, 405 + time*2.7)+grind()*100; // sobe mais a cada faixa
   if(!boss){
     const oldDistance=dist;travel += speed*dt;dist=Math.min(nextBoss,travel/20);
     expansion.tick({distance:Math.max(0,dist-oldDistance),seconds:0});drainExpansionEvents();
@@ -2708,7 +2667,7 @@ const SLEEVE={
 function bossLook(b){
   const id=b.id;if(bossFig[id])return bossFig[id];
   const c=CAST[id],rank=bossRankFor(b);
-  return bossFig[id]={gi:GI[c.gi],skin:c.skin,b:{...B0,...c.b},h:{...c.h,skin:c.skin,key:'boss'+id},belt:rank.unknown?null:rank,tee:c.tee||'#1a1f30',teeMark:c.teeMark,goldTrim:c.goldTrim,trimCuff:c.trimCuff,scout:c.scout,scarf:c.scarf,short:c.short,boot:c.boot,flip:true,noPatch:!!c.scout,deco:c.deco,st:c.st,sleeve:SLEEVE[c.deco]};
+  return bossFig[id]={gi:GI[c.gi],skin:c.skin,b:{...B0,...c.b},h:{...c.h,skin:c.skin,key:'boss'+id},belt:rank,tee:c.tee||'#1a1f30',teeMark:c.teeMark,goldTrim:c.goldTrim,trimCuff:c.trimCuff,scout:c.scout,scarf:c.scarf,short:c.short,boot:c.boot,flip:true,noPatch:!!c.scout,deco:c.deco,st:c.st,sleeve:SLEEVE[c.deco]};
 }
 /* Detalhes de profissão presos ao peito */
 function bossDeco(f){
@@ -3166,22 +3125,22 @@ function renderBossRoster(){
  const catalog=visibleBossCatalog();if(!catalog.some(b=>b.id===selectedBossId))selectedBossId=1;
  const list=$('roster-list');list.replaceChildren();
  for(const b of catalog){
-  const button=document.createElement('button');button.type='button';button.className='roster-option';button.dataset.bossId=b.id;button.dataset.secret=String(!!b.secret);
+  const button=document.createElement('button');button.type='button';button.className='roster-option';button.dataset.bossId=b.id;
   const unlocked=isBossUnlocked(b.id);button.dataset.unlocked=String(unlocked);
-  button.setAttribute('aria-pressed',String(b.id===selectedBossId));button.setAttribute('aria-label',b.name+', '+(b.secret?'chefe encontrado':'chefe '+b.id)+', '+(unlocked?'revanche liberada':'revanche bloqueada'));
+  button.setAttribute('aria-pressed',String(b.id===selectedBossId));button.setAttribute('aria-label',b.name+', '+'chefe '+placeOf(b.id)+', '+(unlocked?'revanche liberada':'revanche bloqueada'));
   const face=document.createElement('canvas');face.width=88;face.height=88;face.setAttribute('aria-hidden','true');
   const copy=document.createElement('span'),name=document.createElement('strong'),rank=document.createElement('small');name.textContent=b.name;
-  rank.textContent=b.secret?(b.rank.unknown?'Encontro secreto':b.rank.label):(b.id*1000).toLocaleString('pt-BR')+' m · '+getLevelConfig(b.id).rank.label;
+  rank.textContent=metersOf(b.id).toLocaleString('pt-BR')+' m';button.style.setProperty('--belt',bossRankFor(b).color);
   const status=document.createElement('span');status.className='roster-unlock';status.textContent=unlocked?'Vencido':'Não vencido';
   copy.append(name,rank,status);button.append(face,copy);button.onclick=()=>selectBoss(b.id);list.append(button);paintBossPortrait(face,b);
  }
  selectBoss(selectedBossId);
 }
 function selectBoss(id){
- const chosen=bossById(Number(id));const b=chosen&&(!chosen.secret||expansion.secretEncountered(chosen.id))?chosen:BOSS_CATALOG[0];selectedBossId=b.id;
+ const chosen=bossById(Number(id));const b=chosen||BOSS_CATALOG[0];selectedBossId=b.id;
  for(const button of $('roster-list').children)button.setAttribute('aria-pressed',String(Number(button.dataset.bossId)===selectedBossId));
  $('roster-title').textContent=b.name;$('roster-role').textContent=b.title;
- const rank=bossRankFor(b);$('roster-rank').textContent=rank.unknown?'Encontro secreto':rank.label;
+ const rank=bossRankFor(b);$('roster-rank').textContent=rank.label+' · '+metersOf(b.id).toLocaleString('pt-BR')+' m';
  $('roster-attack').textContent=b.attackName+' · '+b.attackLabel;
  $('roster-quote').textContent='“'+b.intro+'”';$('roster-tactic').textContent=b.tactic;
  const reward=COSMETICS.find(item=>item.boss===b.id);$('roster-reward').textContent='Prêmio: '+reward.name+(isBossUnlocked(b.id)?' · conquistada':'');
@@ -3189,10 +3148,10 @@ function selectBoss(id){
  const unlocked=isBossUnlocked(b.id);$('roster-practice').disabled=!unlocked;
  $('roster-practice').textContent=unlocked?(b.id===13?'Revanche nas três fases':'Enfrentar de novo'):'Revanche bloqueada';
  $('roster-practice').setAttribute('aria-describedby','roster-note');$('roster-campaign').hidden=unlocked;
- const persistence=b.secret?expansion.snapshot().persistence:bossProgressPersistent;
+ const persistence=b.id>13?expansion.snapshot().persistence:bossProgressPersistent;
  $('roster-note').textContent=unlocked
   ?'Revanche de treino: sem pontuar no pódio nem acumular distância e metas.'+(persistence?' Vitória salva neste aplicativo.':' A vitória vale nesta sessão; não foi possível salvá-la no aparelho.')
-  :b.secret?'Você encontrou este chefe. Vença-o em uma corrida para liberar a revanche.':'Vença '+b.name+' na corrida, aos '+(b.id*1000).toLocaleString('pt-BR')+' m, para liberar a revanche.'+(b.id===13?' É preciso concluir as três fases.':'');
+  :'Vença '+b.name+' na corrida, aos '+metersOf(b.id).toLocaleString('pt-BR')+' m, para liberar a revanche.'+(b.id===13?' É preciso concluir as três fases.':'');
  $('roster-detail').style.setProperty('--boss-accent',b.accent);
 }
 
@@ -3208,9 +3167,9 @@ function closeBossRoster(){
 function returnToMenu(){cine=null;if(mode!=='over'){economy.stat('dist',dist);economy.finish(false);}
   expansion.finishRun({outcome:'abandon'});drainExpansionEvents();$('achievements').hidden=true;rewardToastQueue=[];
   $('wardrobe').hidden=true;editingPodiumEntry=null;rewardToastTime=0;$('reward-toast').hidden=true;
-  practiceBossId=0;$('practice-indicator').hidden=true;boss=null;enemies=[];dist=0;travel=0;dodges=0;nextBoss=1000;mode='menu';py=0;vy=0;
+  practiceBossId=0;$('practice-indicator').hidden=true;boss=null;enemies=[];dist=0;travel=0;dodges=0;nextBoss=BOSS_STEP;mode='menu';py=0;vy=0;
   resetPressedUI();clearRecordForm();resumeTimer=0;$('resume-countdown').hidden=true;$('boss-roster').hidden=true;setPauseIcon(false);
-  updateBossHUD();setHUD();showOverlay('Spartan · A legião dos 13','Fuja dos Faixas Brancas!',MENU_TEXT,'Entrar no tatame');
+  updateBossHUD();setHUD();showOverlay('Spartan · A legião dos 17','Fuja dos Faixas Brancas!',MENU_TEXT,'Entrar no tatame');
 }
 $('roster-open').onclick=openBossRoster;$('roster-close').onclick=closeBossRoster;$('back-menu').onclick=returnToMenu;
 $('roster-practice').onclick=()=>start(selectedBossId);
@@ -3246,7 +3205,6 @@ for(const id of ['podium-tab','missions-tab']){
 selectShowcase('podium');
 let shownLevelRank='',shownBossRank='';
 function setRankBelt(id,rank){
-  $(id).hidden=!!rank.unknown;if(rank.unknown)return;
   $(id).style.backgroundColor=rank.color;
   const tip=$(id+'-tip');
   tip.style.backgroundColor=rank.belt==='black'?'#b74442':'#102033';
@@ -3350,7 +3308,7 @@ function planFoe(){
   const v=speed*k,len=type==='train'?Math.max(4,Math.round(v*1.42/TRAIN_STEP)):0;
   const cross=crossOf(type,v,len),i=ideal(FOES[type].act,cross),px=playerX();
   const run=type==='back'?px-85+150:W+150-(px+30+FOES[type].l);
-  const slack=lerp(.6,.24,clamp(time/110))+Math.random()*.24+(first?.35:0)+(rushed?.8:0);rushed=false;
+  const slack=lerp(.6,.24,clamp(time/110))-grind()*.16+Math.random()*.24+(first?.35:0)+(rushed?.8:0);rushed=false;
   const at=Math.max(lastEnd+lastPost+i.pre+slack,time+run/v);
   agenda.push({type,v,k,len,at,spawn:at-run/v});lastEnd=at+cross;lastPost=i.post;
 }
@@ -3387,7 +3345,7 @@ const DEFEAT={
   back:['Pego por trás!','Olhe o aviso na esquerda da tela e pule quando ele acender.']
 };
 function defeatText(e){
-  if(e.type==='low'||(e.type==='back'&&time-jumpAt<1))return time-jumpAt>1?'Toque na direita quando o aviso PULE acender.':py>0&&vy>0?'Você foi alcançado nas pernas. Pule um pouco antes.':'Você pulou cedo demais. Espere o aviso PULE acender.';
+  if(e.type==='low'||(e.type==='back'&&time-jumpAt<1))return time-jumpAt>1?'Toque na direita quando '+(teaching()?'o aviso PULE':'a seta')+' acender.':py>0&&vy>0?'Você foi alcançado nas pernas. Pule um pouco antes.':'Você pulou cedo demais. Espere '+(teaching()?'o aviso PULE':'a seta')+' acender.';
   return DEFEAT[e.type][1];
 }
 /* Altura do corpo durante o gesto ideal, para as moedas desenharem o caminho. */
@@ -3522,12 +3480,14 @@ const ACTS={jump:{c:'#ffb02e',w:'PULE'},slide:{c:'#4fe0f0',w:'ABAIXE'},double:{c
    antes da corrida. Ao ser pego, quem tem vida levanta, joga todo
    mundo longe e segue protegido por um instante.
    ============================================================ */
+const LIFE_CAP=5; // corações guardados ao mesmo tempo
 let lives=0,safeT=0,reviveT=0,lifePop=0,fed={};
-function resetLives(){lives=practiceBossId?0:economy.takeLives();safeT=0;reviveT=0;lifePop=lives?1:0;fed={};}
-function gainLife(){if(practiceBossId)return;lives++;lifePop=1;}
+function resetLives(){lives=practiceBossId?0:economy.lives();safeT=0;reviveT=0;lifePop=lives?1:0;fed={};}
+function gainLife(){if(practiceBossId||lives>=LIFE_CAP)return false;lives++;lifePop=1;return true;}
 function saveLife(e){
   if(mode!=='running'||lives<=0)return false;
-  lives--;lifePop=1;safeT=2.4;reviveT=.9;shake=.34;flash=0;buzz(90);economy.add('saved');
+  lives--;if(lives<economy.lives())economy.useLife(); // gasta primeiro as dos especiais; a comprada fica por último
+  lifePop=1;safeT=2.4;reviveT=.9;shake=.34;flash=0;buzz(90);economy.add('saved');
   expansion.tookHit(!e.grade&&e.type==='low');
   pop('VIDA EXTRA!',{x:W/2,y:250,d:1.4,s:66,k:'big',c:'#ff7d8f'});rings.push({x:playerX(),y:FLOOR-py-70,t:0});rings.push({x:playerX(),y:FLOOR-py-30,t:-.1});
   if(sound){beep(120,.25,'sawtooth',.07);chime([64,71,76,83]);}
@@ -3558,7 +3518,7 @@ function feedStats(){
 const HEART='M0 16 C-22 2 -20 -16 -9 -16 C-4 -16 -1 -13 0 -9 C1 -13 4 -16 9 -16 C20 -16 22 2 0 16Z';
 function drawHeart(x,y,s,c='#ff4d63'){ctx.save();ctx.translate(x,y);ctx.scale(s,s);shp(HEART,INK,8/s>5?5:7);shp(HEART,lgrad(0,-16,0,16,lt(c,.35),c,dk(c,.3)),2.6);ln('M-12 -7 C-11 -11 -9 -12 -7 -12','#ffffff',3);ctx.restore();}
 function drawLivesHud(){
-  if(mode==='menu'||(lives<=0&&lifePop<=0))return;const y=VT+(boss?150:146),x=VL+38,n=Math.min(lives,4),many=lives>4;
+  if(mode==='menu'||(lives<=0&&lifePop<=0))return;const y=VT+(boss?150:146),x=VL+38,n=Math.min(lives,LIFE_CAP),many=false;
   const w=many?112:Math.max(1,n)*36+20;box(x-26,y-23,w,46,23,'#0b1024b8');
   if(many){drawHeart(x,y,1+lifePop*.5);label('x'+lives,x+24,y+10,32,'#ffffff','left',900,true);return;}
   for(let i=0;i<Math.max(n,1);i++){if(i>=n){ctx.globalAlpha=lifePop;}drawHeart(x+i*36,y,.94+(i>=n-1?lifePop*.55:0));ctx.globalAlpha=1;}
@@ -3570,9 +3530,9 @@ function drawGuard(){ // bolha enquanto a proteção dura
   if(reviveT>0){const k=1-reviveT/.9;ctx.globalAlpha=1-k;drawHeart(x,y-70-k*90,2+k*2.4);ctx.globalAlpha=1;}
 }
 function refreshLifeShop(){
-  const b=$('life-buy');if(!b)return;const n=economy.lives(),full=n>=LIFE_MAX,can=economy.balance()>=LIFE_PRICE;b.hidden=mode==='paused'||practiceBossId>0;
+  const b=$('life-buy');if(!b)return;const n=economy.lives(),full=n>=LIFE_MAX,price=economy.lifePrice(),can=economy.balance()>=price;b.hidden=mode==='paused'||practiceBossId>0;
   b.disabled=full||!can;b.classList.toggle('has',n>0);$('life-count').textContent=n?n+(n>1?' vidas extras':' vida extra'):'Vida extra';
-  $('life-note').textContent=full?'Tudo pronto!':(n?'Mais uma: ':'')+LIFE_PRICE+' Oss';
+  $('life-note').textContent=full?'Tudo pronto!':(n?'Mais uma: ':'')+price.toLocaleString('pt-BR')+' Oss';
 }
 function initLives(){
   const paint=()=>{const c=$('life-icon');if(c)onCanvas(c,w=>{ctx.scale(w/44,w/44);ctx.translate(22,23);drawHeart(0,0,1.05);});};paint();
@@ -3608,25 +3568,25 @@ const MOVESETS={
   16:{order:'ABAC',A:{s:[['low',0,'dash',1.15]]},B:{s:[['high',0,'spin',1.1]]},C:{n:'CORTE CRUZADO',anim:'spin',s:[['low',0,'cross',1.05],['high',.92,'cross',1.05]]}},
   17:{order:'ABACD',A:{s:[['low',0,'spin',1]]},B:{s:[['high',0,'lob',1]],anim:'over'},C:{n:'MARCHA PESADA',anim:'slam',s:[['low',0,'straight',1.1,{look:'quake'}],['low',.95,'straight',1.1,{look:'quake'}],['low',.95,'straight',1.1,{look:'quake'}]]},D:{n:'ATROPELO DO GIGANTE',anim:'charge',s:[['tall',0,'straight',1.2,{look:'self'}]]}}
 };
-/* Fase 2 do Supremo: ele imita o golpe especial de cada um dos doze. */
-const COPY=[1,4,6,9,3,10,8,7,5,11,12,2];
-const goalOf=b=>b.id===13?16:b.secret?16:b.id===1?12:b.id===2?14:b.id<=4?16:18;
-const stageOf=b=>b.secret?clamp((b.round||1)-1,2,9):b.id-1;
+/* Fase 2 do Supremo: ele imita o golpe especial de cada um dos outros. */
+const COPY=[1,4,6,14,9,3,15,10,8,16,7,5,17,11,12,2];
+const goalOf=b=>{const n=placeOf(b.id);return b.id===13?16:n===1?12:n===2?14:n<=6?16:18;};
+const stageOf=b=>(placeOf(b.id)-1)*12/(BOSS_COUNT-1); // 0 no primeiro, 12 no último
 /* Espera mínima entre uma chegada e a próxima, conforme os gestos. */
 function gapNeed(a,b){if(a==='long')return 2.2;if(a==='tall')return 1.5;return b==='tall'||b==='long'?1.05:a==='high'?.82:.92;}
 const flightRoom=()=>bossX()-96-playerX()-61;
 function pickMove(b){
   let id=b.id,set=MOVESETS[id],key;const n=b.moveN++;
-  if(id===13&&b.combatPhase===2){if(n%2){id=COPY[(n>>1)%12];set=MOVESETS[id];key='C';}else key='A';}
+  if(id===13&&b.combatPhase===2){if(n%2){id=COPY[(n>>1)%COPY.length];set=MOVESETS[id];key='C';}else key='A';}
   else if(id===13&&b.combatPhase===3)key='BDAECD'[n%6];
   else key=set.order[n%set.order.length];
   const m=set[key];return {...m,anim:m.anim||'throw',kind:bossById(id).projectile,s:m.s.slice(0,goalOf(b)-b.phaseThrown)};
 }
 function startMove(b){
-  const m=pickMove(b),st=stageOf(b),slack=lerp(1.28,1,st/12),D=flightRoom(),ph=b.id===13?b.combatPhase-1:0,wind=(m.anim==='throw'?.62:.95)+(1-st/12)*.12,now=time+wind;
+  const m=pickMove(b),st=stageOf(b),slack=lerp(1.28,.94,st/12),D=flightRoom(),ph=b.id===13?b.combatPhase-1:0,wind=(m.anim==='throw'?.62:.95)+(1-st/12)*.12,now=time+wind;
   let prev=b.lastType,at=b.lastArrival;b.move=m;b.queue=[];
   for(const [type,gap,motion,vm,o] of m.s){
-    const v=Math.max(300,Math.min((425+st*15+ph*20)*vm,D/1.05)),fly=D/v,tight=gap>0&&gap<.3;
+    const v=Math.max(300,Math.min((425+st*19+ph*20)*vm,D/1.05)),fly=D/v,tight=gap>0&&gap<.3;
     at=Math.max(b.queue.length&&tight?at+gap:at+Math.max(gap,gapNeed(prev||'low',type))*slack,now+fly);
     if(tight&&b.queue.length)for(const q of b.queue)if(q.group===b.queue[b.queue.length-1].group)q.tail++;
     b.queue.push({type,motion,v,at,go:at-fly,fly,o:o||{},tail:0,group:tight&&b.queue.length?b.queue[b.queue.length-1].group:b.queue.length});prev=type;
@@ -3732,12 +3692,12 @@ function drawCharge(e){
    ============================================================ */
 let cine=null;
 const CINE_DARK={horse:'#4a2208',legion:'#5a0f14',belt:'#1c1440',oss:'#06324f',giant:'#4a2f04',roll:'#0a3a2c'};
-function startCine(kind){cine={k:kind,t:0,d:1.9,b:0,look:getEquippedCosmetics(),plus:!practiceBossId};}
+function startCine(kind,plus){cine={k:kind,t:0,d:1.9,b:0,look:getEquippedCosmetics(),plus,full:!plus&&!practiceBossId};}
 function stepCine(dt){
   const c=cine;c.t+=dt;const beats=[.02,.5,.78,1.02],hit=n=>{c.b=n;shake=Math.max(shake,n===1?.12:.2);};
   if(c.b<1&&c.t>beats[0]){hit(1);if(sound)chime([48,55,60]);}
-  if(c.b<2&&c.t>beats[1]){hit(2);buzz(40);if(sound){beep(95,.3,'sawtooth',.08);chime({horse:[60,64,67],legion:[55,55,55],belt:[72,76,79],oss:[43,55,67],giant:[36,43,48],roll:[60,65,70]}[c.k]);}}
-  if(c.b<3&&c.t>beats[2]){hit(3);buzz(40);if(sound)chime({horse:[72,76],legion:[60,60],belt:[81,84],oss:[72,79],giant:[43,48],roll:[72,77]}[c.k]);}
+  if(c.b<2&&c.t>beats[1]){hit(2);buzz(40);if(sound){beep(95,.3,'sawtooth',.08);chime({horse:[60,64,67],legion:[55,55,55],belt:[72,76,79],oss:[43,55,67],giant:[36,43,48],roll:[60,65,70],sleigh:[64,67,72]}[c.k]);}}
+  if(c.b<3&&c.t>beats[2]){hit(3);buzz(40);if(sound)chime({horse:[72,76],legion:[60,60],belt:[81,84],oss:[72,79],giant:[43,48],roll:[72,77],sleigh:[76,79,84,76,79,84]}[c.k]);}
   if(c.b<4&&c.t>beats[3]){hit(4);if(sound)chime([76,79,84,88]);}
   if(c.t>=c.d){cine=null;flash=0;shake=Math.max(shake,.2);emitDust(playerX(),FLOOR,22,POWERS[c.k].c);rings.push({x:playerX(),y:FLOOR-py-70,t:0});}
 }
@@ -3808,7 +3768,7 @@ function drawCine(){
   // nome do poder
   if(t>.95&&out<1){const z=clamp((t-.95)/.13),s=lerp(2.6,1,ease(z)),y=VB-h*.115;ctx.save();ctx.globalAlpha=z*(1-out);ctx.translate(cx,y);ctx.scale(s,s);ctx.rotate(-.025);
     ctx.font='italic 900 84px '+FONT;const m=Math.min(1,(w-120)/ctx.measureText(P.name).width);ctx.scale(m,m);ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=24;ctx.strokeStyle=INK;ctx.strokeText(P.name,0,18);ctx.fillStyle=lgrad(0,-50,0,24,'#ffffff',lt(P.c,.5),P.c);ctx.fillText(P.name,0,18);ctx.restore();}
-  if(c.plus&&t>1.12&&out<1){const z=backOut((t-1.12)/.2),x=VR-150,y=VT+h*.14;ctx.save();ctx.translate(x,y);ctx.scale(z,z);box(-112,-36,224,72,36,INK);box(-108,-32,216,64,32,'#c0203a',4,'#fff6d8');drawHeart(-78,0,1.25);label('+1 VIDA',28,13,38,'#ffffff','center',900,true);ctx.restore();}
+  if((c.plus||c.full)&&t>1.12&&out<1){const z=backOut((t-1.12)/.2),x=VR-150,y=VT+h*.14;ctx.save();ctx.translate(x,y);ctx.scale(z,z);box(-112,-36,224,72,36,INK);box(-108,-32,216,64,32,'#c0203a',4,'#fff6d8');drawHeart(-78,0,1.25);label(c.plus?'+1 VIDA':'5 VIDAS!',28,13,c.plus?38:34,'#ffffff','center',900,true);ctx.restore();}
   if(t<.1){ctx.globalAlpha=1-t/.1;ctx.fillStyle='#ffffff';ctx.fillRect(VL-40,VT-40,w+80,h+80);}
   ctx.restore();ctx.globalAlpha=1;
 }
@@ -3828,7 +3788,8 @@ const POWERS={
   belt:{name:'FURACÃO DA FAIXA PRETA',sub:'Puxa os Oss e paga em dobro!',time:9,boost:.3,f:95,b:115,c:'#c9b6ff'},
   oss:{name:'GRITO DO SENSEI',sub:'OSS! O grito derruba de longe!',time:8,boost:.25,f:20,b:60,c:'#6fe9ff'},
   giant:{name:'COLOSSO DO TATAME',sub:'Gigante! Cada passo treme o chão!',time:9,boost:.3,f:130,b:130,c:'#ffd84a'},
-  roll:{name:'BERIMBOLO TURBO',sub:'Vire uma bola e faça strike!',time:8,boost:.85,f:90,b:100,c:'#7df0c0'}
+  roll:{name:'BERIMBOLO TURBO',sub:'Vire uma bola e faça strike!',time:8,boost:.85,f:90,b:100,c:'#7df0c0'},
+  sleigh:{name:'TRENÓ DA ALCATEIA',sub:'Ho, ho, OSS! Pule e voe com os lobos!',time:10,boost:.8,f:215,b:130,c:'#9fd4ff'}
 };
 let helmCount=0,helms=[],helmWait=0,power=0,powerHold=0,hitChain=0,hitT=0,hitKind=0,dash=0,flying=[],helmLit=Array(HELM_GOAL).fill(0),helmShown='',impacts=[];
 let giantStep=0,powersRun=0;let powerKind='legion',lastPower='',powerAge=0,skyWait=0,shoutWait=0,waves=[];
@@ -3855,8 +3816,9 @@ function takeHelm(x,y){
   if(helmCount<HELM_GOAL)pop(WORD.slice(0,helmCount).split('').join(' '),{c:'#ffe08a',s:44,d:.9,k:'edge'});else startPower();
 }
 function startPower(kind){
-  const bag=Object.keys(POWERS).filter(k=>k!==lastPower);powerKind=lastPower=POWERS[kind]?kind:bag[Math.random()*bag.length|0];
-  const P=POWERS[powerKind];power=P.time;powerHold=0;powerAge=0;hitChain=0;helms=[];powersRun++;waves=[];skyWait=.5;shoutWait=.35;buzz(60);economy.add('powers');expansion.count('p_'+powerKind);gainLife();startCine(powerKind);
+  const bag=Object.keys(POWERS).filter(k=>k!==lastPower&&(k!=='sleigh'||xmas()));if(bag.includes('sleigh'))bag.push('sleigh'); // em dezembro, sai mais que os outros
+  powerKind=lastPower=POWERS[kind]?kind:bag[Math.random()*bag.length|0];
+  const P=POWERS[powerKind];power=P.time;powerHold=0;powerAge=0;hitChain=0;helms=[];powersRun++;waves=[];skyWait=.5;shoutWait=.35;buzz(60);economy.add('powers');expansion.count('p_'+powerKind);startCine(powerKind,gainLife());
   pop(P.sub,{x:W/2,y:262,d:1.7,s:42,k:'big',c:P.c});
   if(!boss){ // chama mais gente para apanhar
     agenda=[];lastEnd=time;lastPost=0;for(const e of enemies)if(!e.passed&&e.dir<0)lastEnd=Math.max(lastEnd,time+(threatBox(e).r-playerX()+30)/e.v);
@@ -3865,7 +3827,7 @@ function startPower(kind){
 /* Fileiras de Oss soltas na pista durante o cavalo e o furacão. */
 function laySky(){
   const e={x:W+90,dir:-1,v:speed*1.45,type:'sky'},n=11;
-  if(powerKind==='horse')for(let i=0;i<n;i++)track.push({e,dx:i*58,h:i<4?120+i*62:310-(i-4)*17});
+  if(powerKind==='horse'||powerKind==='sleigh')for(let i=0;i<n;i++)track.push({e,dx:i*58,h:i<4?120+i*62:310-(i-4)*17});
   else if(powerKind==='roll')for(let i=0;i<n;i++)track.push({e,dx:i*50,h:46+(i>3&&i<8?Math.sin((i-3)/5*Math.PI)*110:0)});
   else for(let i=0;i<n;i++)track.push({e,dx:i*54,h:150+Math.sin(i*.9)*95});
 }
@@ -3880,7 +3842,7 @@ function stepPower(dt){
   if(boss&&boss.phase!=='fight')return; // a cena do chefe não gasta o tempo
   if(powerOn())powerAge+=dt;
   if(power>0){
-    if(!boss){travel+=speed*POWERS[powerKind].boost*dt;if(['horse','belt','roll','giant'].includes(powerKind)&&power>1.5&&(skyWait-=dt)<=0){laySky();skyWait=powerKind==='horse'?1.75:1.5;}}
+    if(!boss){travel+=speed*POWERS[powerKind].boost*dt;if(['horse','belt','roll','giant','sleigh'].includes(powerKind)&&power>1.5&&(skyWait-=dt)<=0){laySky();skyWait=powerKind==='horse'||powerKind==='sleigh'?1.75:1.5;}}
     if(powerKind==='oss'&&(shoutWait-=dt)<=0){shoutWait=.78;waves.push({x:playerX()+40,y:FLOOR-py-100,t:0});pop('OSS!',{x:playerX()+95,y:FLOOR-py-190,c:'#ffffff',s:46,d:.5,k:'edge'});shake=Math.max(shake,.1);beep(190,.2,'sawtooth',.06);}
     if(powerKind==='giant'&&!boss&&py<=0){const s=Math.floor(runPhase*2);if(s!==giantStep){giantStep=s;shake=Math.max(shake,.09);rings.push({x:playerX()+20,y:FLOOR+2,t:0});if(sound)beep(70,.12,'sine',.1);}}
     power-=dt;if(power<=0){power=0;powerHold=4;}}
@@ -4066,7 +4028,7 @@ function drawPowerBack(){
 }
 function drawPowerFront(){
   if(powerOn()&&mode==='running'){if(powerKind==='legion'){drawLegion(true);drawLegionBall(true);}else if(powerKind==='belt')drawBeltStorm(true);}
-  drawWaves();
+  if(sleighOn())drawSnow(34,.8*Math.min(1,powerAge*2));drawWaves();
 }
 function poseStrike(p){ // soco ou chute, por cima da pose do momento
   const k=Math.sin(clamp(hitT/.24)*Math.PI*.5+.4);p.expr='shout';p.lean=(p.lean||0)+.12;
@@ -4098,6 +4060,89 @@ function drawHelmHud(){
 function initHelmHud(){[...$('helms').children].forEach((c,i)=>onCanvas(c,w=>ctx.drawImage(letterCoin(i,2),0,0,w,w)));}
 
 
+/*==== ARQUIVO: sleigh.js ====*/
+/* ============================================================
+   TRENÓ DA ALCATEIA · poder de dezembro
+   Dois lobos de gorro puxam o trenó. No pulo, a tropa toda voa.
+   Fora de dezembro ele sai do sorteio (veja startPower).
+   ============================================================ */
+const sleighOn=()=>powerKind==='sleigh'&&powerOn()&&mode==='running';
+const xmas=()=>Number(localDay().slice(5,7))===SEASON.Natal;
+const WOLVES=[{c:'#8d9bb8',d:'#5d6a8a',l:'#dfe6f3',e:'#ffd257'},{c:'#6c7894',d:'#434d69',l:'#c3cde0',e:'#8fe3ff'}];
+function santaCap(x,y,s,r,ph){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(s,s);const w=Math.sin(ph)*4;
+  shp(`M-13 2 C-14 -16 2 -24 12 -16 C2 -26 -20 -24 -28 ${-10+w} C-32 ${-3+w} -31 ${3+w} -30 ${7+w} C-25 ${4+w} -22 -4 -14 -8Z`,lgrad(0,-24,0,2,'#ef5350','#c4222a'),2.8);shp('M-13 2 C-14 -16 2 -24 12 -14 L15 2Z',lgrad(0,-22,0,2,'#ef5350','#c4222a'),2.8);
+  ell(-30,9+w,5.6,5.6,'#ffffff',2.6);box(-17,-1,35,9,4.5,'#ffffff',2.8);ctx.restore();}
+/* Lobo de perfil, correndo para a direita. Pés em y=0. air: patas esticadas no voo. */
+function drawWolf(x,y,s,ph,o={}){
+  const W=WOLVES[o.i||0],c=((ph%1)+1)%1,air=o.air,bob=air?-3:Math.sin(c*TAU*2)*4,pitch=air?-.1:Math.sin(c*TAU*2+.9)*.06,t=Math.sin(animT*12+(o.i||0))*7;
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(pitch);
+  const leg=(hx,p,far,front)=>{const q=((c+p)%1+1)%1,f=air?[front?34:-34,-18]:footCycle(q,27,24),j=ik(hx,-40+bob,hx+f[0],f[1]-5,21,21,front?1:-1),k=far?W.d:W.c;
+    ln(`M${hx} ${-40+bob} L${j.jx} ${j.jy} L${j.ex} ${j.ey}`,INK,15);ln(`M${hx} ${-40+bob} L${j.jx} ${j.jy} L${j.ex} ${j.ey}`,k,9.5);ell(j.ex+4,j.ey+1,8,5,far?W.d:W.l,2.6);};
+  leg(-28,.1,true,false);leg(27,.55,true,true);
+  shp(`M-38 ${-52+bob} C-56 ${-60+bob} -74 ${-54+t} -90 ${-66+t} C-88 ${-46+t} -72 ${-34+t} -56 ${-36+bob} C-48 ${-36+bob} -42 ${-40+bob} -36 ${-42+bob}Z`,W.c,3.2);shp(`M-74 ${-55+t} L-90 ${-66+t} C-89 ${-54+t} -83 ${-45+t} -75 ${-41+t}Z`,W.l,0);
+  ctx.translate(0,bob);
+  const body='M-44 -52 C-40 -66 -14 -66 8 -66 C30 -70 46 -62 46 -48 C44 -32 28 -28 12 -30 C-4 -38 -14 -34 -26 -30 C-42 -30 -48 -40 -44 -52Z';
+  shp(body,lgrad(0,-68,0,-28,W.c,W.c,W.l),3.4);ln('M-34 -60 C-14 -64 6 -63 20 -65',lt(W.c,.35),3);
+  leg(-33,.6,false,false);leg(31,.05,false,true);
+  shp('M22 -70 C36 -78 54 -70 56 -52 C54 -44 50 -40 46 -32 L40 -40 L34 -28 L28 -38 L20 -30 C14 -44 14 -60 22 -70Z',W.l,3);
+  // cabeça
+  const hy=o.howl?-1.05*o.howl:.04;ctx.save();ctx.translate(48,-74);ctx.rotate(hy);
+  shp('M-17 -10 L-15 -32 L-2 -18Z',W.d,3);
+  shp('M-20 2 C-22 -16 -6 -24 10 -18 C18 -14 26 -9 40 -5 C45 -3 44 4 38 6 C28 10 18 15 4 16 C-12 16 -20 12 -20 2Z',lgrad(0,-22,0,16,W.c,W.c,W.l),3.4);
+  shp('M2 -16 L10 -34 L17 -14Z',W.c,3);shp('M7 -18 L10.5 -28 L14 -16Z','#d99aa4',0);
+  shp('M14 1 C24 -1 32 -3 41 -1 C42 3 40 5 36 6 C26 9 18 13 8 14 C4 9 8 3 14 1Z',W.l,0);ell(40,-4,5,4.2,INK);ell(38.8,-5.4,1.6,1.1,'#ffffff');
+  ell(13,-6,4.6,5,W.e,2.2);ell(14.4,-5.6,1.9,3.2,INK);ln('M7 -13 L18 -10',INK,3.4);
+  if(o.howl||!air&&Math.sin(animT*9)>-.2){shp('M18 8 C24 8 32 6 37 6 C34 13 26 17 18 14Z','#8c1f2c',2.6);shp(`M24 12 C30 11 34 13 ${33+t*.3} 21 C28 22 23 18 24 12Z`,'#ff7f93',2);pg([[33,6],[35,6],[34.2,10.5]],'#ffffff',1);}else ln('M18 9 C26 9 33 7 38 5',INK,2.8);
+  santaCap(-6,-17,.94,-.18,animT*10+(o.i||0)*2);ctx.restore();
+  // coleira com guizos e peitoral
+  ln('M22 -70 C30 -54 38 -46 50 -46',INK,10);ln('M22 -70 C30 -54 38 -46 50 -46','#c5302a',5.6);for(const [a,b] of [[28,-59],[36,-50.5],[45,-46.5]])ell(a,b,4,4,'#ffd05e',2);
+  ln('M24 -66 C18 -54 16 -44 18 -32',INK,8);ln('M24 -66 C18 -54 16 -44 18 -32','#c5302a',4.4);
+  ctx.restore();
+}
+function drawGift(x,y,s,c,b,r=0){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(s,s);box(-13,-13,26,25,3,c,3);box(-3.4,-13,6.8,25,0,b);box(-15,-16,30,8,3,lt(c,.15),2.8);box(-3.4,-16,6.8,8,0,b);shp('M0 -16 C-14 -28 -18 -16 0 -16 C18 -16 14 -28 0 -16Z',b,2.4);ctx.restore();}
+function drawSledBody(){ // assento em (0,-34)
+  const rn='M-66 -6 C-82 -10 -84 -26 -72 -30 M-66 -6 L56 -6 C78 -6 88 -20 80 -34 C74 -42 62 -36 66 -28';ln(rn,INK,11);ln(rn,'#ffc23d',6);ln('M-60 -8 L54 -8','#fff2b8',2);
+  for(const x of [-42,34]){seg(x,-8,x+3,-22,INK,9);seg(x,-8,x+3,-22,'#d98a1c',5);}
+  drawGift(-52,-64,1.15,'#3fae5c','#ffe08a',-.12);drawGift(-34,-76,.95,'#5db0ff','#ffffff',.14);
+  shp('M-76 -62 C-84 -78 -70 -86 -62 -76 C-54 -58 -30 -48 -4 -48 C22 -48 42 -54 60 -62 C70 -66 78 -56 70 -46 C60 -28 44 -18 20 -18 L-42 -18 C-62 -22 -72 -42 -76 -62Z',lgrad(0,-80,0,-16,'#f0554a','#c5222a','#8c1320'),4);
+  ln('M-66 -66 C-58 -50 -32 -39 -4 -39 C24 -39 46 -45 63 -54','#ffd05e',4.4);ln('M-56 -40 C-40 -28 20 -26 44 -34','#ff9a8a',3);for(const [x,y] of [[-40,-33],[-14,-30],[12,-30]])star(x,y,6,'#ffd05e');
+}
+const RIDE_POSE=()=>({hip:[-2,-66],lean:gliding?.34:.14,sq:1,kb:-1,footN:[24,-30,.1],footF:[32,-32,.1],handN:[40,-92],handF:hitT>0?[34,-150]:[44,-98],optN:{bend:1,ang:.1},optF:{bend:1,ang:hitT>0?-1.2:.1,open:hitT>0},skirt:3,belt:.8+Math.sin(animT*12)*.2,hair:.6+Math.sin(animT*14)*.4,head:[5,-30],hrot:-.1,expr:'shout'});
+/* Trenó inteiro. O herói fica em (0,0), os lobos à frente. */
+function drawSleighTeam(x,y,ph,air,look,pose,howl=0){
+  const f=air?Math.sin(animT*7)*4:0;
+  ctx.save();ctx.translate(x,y+f);
+  drawWolf(152,-9+f*.6,1.02,ph+.34,{i:1,air,howl:howl*.9});
+  for(const [a,b,c] of [[-6,-104,176],[2,-98,122]]){ln(`M44 ${b} C70 ${b+22} ${c-46} ${-64} ${c} -62`,INK,6);ln(`M44 ${b} C70 ${b+22} ${c-46} ${-64} ${c} -62`,'#8a4a24',2.8);}
+  ln('M62 -30 C90 -28 100 -40 128 -42',INK,7);ln('M62 -30 C90 -28 100 -40 128 -42','#8a4a24',3.4);
+  ctx.save();ctx.rotate(air?-.07:Math.sin(ph*TAU*2)*.02);
+  drawHero(-10,-2,1,{...look,accessory:BACK_ITEMS.includes(look.accessory)&&look.accessory!=='wings'?'none':look.accessory},pose);drawSledBody();ctx.restore();
+  drawWolf(112,3,1.1,ph,{i:0,air,howl});ctx.restore();
+}
+function drawSnow(n,a=1){ // neve na tela inteira
+  for(let i=0;i<n;i++){const z=.5+(i*37%10)/12,sp=60+z*90,x=VL+(((i*173+Math.sin(animT*.9+i)*30-animT*sp*2.2)%(VR-VL+60))+(VR-VL+60))%(VR-VL+60)-20,y=VT+((i*97+animT*sp)%(VB-VT+40))-20;ctx.globalAlpha=a*(.45+z*.4);ell(x,y,2+z*3.4,2+z*3.4,'#ffffff');}ctx.globalAlpha=1;
+}
+function drawSleigh(){
+  const x=playerX(),y=FLOOR-py,air=py>8,look=getEquippedCosmetics();groundShadow(x+40,150,py);
+  if(!air){for(let i=0;i<8;i++){const q=(animT*3+i/8)%1;ctx.globalAlpha=1-q;ell(x-70-q*150,FLOOR-4-q*(20+i%3*16),6+q*17,5+q*13,'#f2f8ff');}ctx.globalAlpha=1;}
+  else for(let i=0;i<10;i++){const q=(animT*1.6+i/10)%1;sparkle(x-60-q*170,y-30+Math.sin(i*2+animT*5)*26,15*(1-q),1-q);}
+  drawSleighTeam(x,y,runPhase*1.2,air,look,RIDE_POSE());
+}
+CINE_DARK.sleigh='#0b2450';
+CINE.sleigh=function(c,cx,cy,h,t,g){ // lua cheia, uivo e o trenó cruza o céu
+  const mx=cx+190,my=cy-h*.13,mr=h*.2*backOut(t/.3);ell(mx,my,mr*1.25,mr*1.25,'#fff6d822');ell(mx,my,mr,mr,lgrad(0,my-mr,0,my+mr,'#fffdf0','#ffe9b0'),5);for(const [a,b,r] of [[-.3,-.2,.16],[.25,.3,.2],[.3,-.4,.1]])ell(mx+a*mr,my+b*mr,r*mr,r*mr*.9,'#f0d592');
+  drawSnow(46,.95);
+  if(t<.8){const a=clamp((.8-t)*6),k=ease((t-.14)/.2),hw=ease((t-.2)/.2);ctx.globalAlpha=a;
+    shp(`M${cx-420} ${g+60} C${cx-300} ${g-40*k} ${cx-60} ${g-60*k} ${cx+120} ${g+60}Z`,'#e8f1ff',4);for(const [dx,s,i] of [[-250,2.1,1],[-110,2.4,0]]){ctx.save();ctx.translate(0,(1-k)*160);drawWolf(cx+dx,g-10,s,.2,{i,howl:hw,air:false});ctx.restore();}
+    if(t>.32){const z=backOut((t-.32)/.16);ctx.save();ctx.translate(cx+215,cy+h*.13);ctx.scale(z,z);ctx.rotate(-.08);label('AUUUU!',0,0,118+Math.sin(t*50)*4,INK,'center',900,true);ctx.lineWidth=22;ctx.strokeStyle=INK;ctx.lineJoin='round';ctx.strokeText('AUUUU!',0,0);ctx.fillStyle='#d8ecff';ctx.fillText('AUUUU!',0,0);ctx.restore();}
+    ctx.globalAlpha=1;}
+  if(t>.6){const q=clamp((t-.6)/.5),e=backOut(q),x=lerp(VL-620,cx-90,e),y=g-20-Math.sin(q*Math.PI)*110,s=2.1;
+    for(let i=0;i<16;i++){const k=((t*2.4+i/16)%1);sparkle(x-170-k*420,y-90+Math.sin(i*1.7+t*8)*60+k*50,26*(1-k),1-k);}
+    if(t>1)for(let i=0;i<7;i++){const k=clamp((t-1)/.7),a=-2.7+i*.4;drawGift(x+Math.cos(a)*k*(230+i%3*60),y-150+Math.sin(a)*k*220+k*k*250,1.5,['#d8322b','#3fae5c','#5db0ff','#c56ae0'][i%4],'#ffe08a',k*5+i);}
+    ctx.save();ctx.translate(x,y);ctx.rotate(lerp(-.2,-.02,q));ctx.scale(s,s);const p=RIDE_POSE();p.handF=[30,-158];p.optF={bend:1,ang:-1.3,open:true};drawSleighTeam(0,0,t*2.2,true,c.look,p,t>1.05&&t<1.6?.5:0);ctx.restore();}
+};
+
+
 /*==== ARQUIVO: track.js ====*/
 /* ============================================================
    PISTA · Oss para apanhar, escapadas no limite, marcos e festa
@@ -4125,7 +4170,7 @@ function stepTrack(dt){
   if(mode!=='running'){return;}
   if(!boss)for(const e of enemies)if(!e.seen){if(powerOn()){e.seen=true;continue;}e.seen=true;if(++foeSeen%2===0&&!e.passed)layCoins(e);layHelm(e);}
   if(boss)helms=[];
-  const p=playerBox(),ride=riding()||bigOn();
+  const p=playerBox(),ride=riding()||bigOn()||sleighOn();
   for(const c of track){
     const x=c.e.x+c.dx,y=FLOOR-c.h;
     if(!c.got&&x>p.l-(ride?60:34)&&x<p.r+(ride?90:34)&&y>p.t-(ride?96:36)&&y<p.b+(ride&&py>30?80:30))takeCoin(c,x,y);
@@ -4174,7 +4219,7 @@ function drawPops(){
 function drawMarkers(){ // placas de distância na parede e a linha do seu recorde no tatame
   if(practiceBossId||boss)return;
   const first=Math.floor(dist/100)*100;
-  for(let d=Math.max(100,first-100);d<=first+300;d+=100){const x=playerX()+(d*20-travel)*PF;if(x<VL-90||x>VR+90||d%1000===0)continue;
+  for(let d=Math.max(100,first-100);d<=first+300;d+=100){const x=playerX()+(d*20-travel)*PF;if(x<VL-90||x>VR+90||d%BOSS_STEP===0)continue;
     seg(x-34,68,x-34,112,'#0b1024',4);seg(x+34,68,x+34,112,'#0b1024',4);box(x-58,108,116,42,8,'#0b1024');box(x-58,104,116,42,8,'#24386f',3,'#0b1024');label(d.toLocaleString('pt-BR')+' m',x,134,29,'#ffe0a6');}
   if(recordAt>=100){const x=playerX()+recordAt*20-travel;if(x>VL-120&&x<VR+140){
     pg([[x-8,HZ+14],[x+8,HZ+14],[x+22,690],[x-14,690]],'#ffd05ecc');seg(x,HZ+20,x,HZ-150,INK,9);seg(x,HZ+20,x,HZ-150,'#ffd05e',5);
@@ -4208,7 +4253,7 @@ function renderEarnings(){
   const bits=[[r.coins,'na pista'],[r.meters,'pela distância'],[r.quest,'de missão'],[r.boss,'de chefe'],[r.daily,'primeira corrida do dia']].filter(b=>b[0]>0).map(b=>b[0]+' '+b[1]);
   $('earned-from').textContent=bits.join(' · ');
   const it=economy.next(),go=$('next-item');go.hidden=!it;
-  if(it){const have=economy.balance(),ok=have>=it.price;go.classList.toggle('ready',ok);$('next-icon').replaceChildren(cosmeticIconEl(it));$('next-name').textContent=it.name;$('next-need').textContent=ok?'Já dá para comprar':'Faltam '+(it.price-have)+' Oss';$('next-bar').style.width=Math.min(100,have/it.price*100)+'%';}
+  if(it){const have=economy.balance(),ok=have>=it.price;go.classList.toggle('ready',ok);$('next-icon').replaceChildren(cosmeticIconEl(it));$('next-name').textContent=it.name;$('next-need').textContent=ok?'Já dá para comprar':'Faltam '+(it.price-have).toLocaleString('pt-BR')+' Oss';$('next-bar').style.width=Math.min(100,have/it.price*100)+'%';}
 }
 function openShop(){openWardrobe();selectWardrobeCategory('shop');}
 function initEconomyUI(){
@@ -4303,12 +4348,12 @@ function statOf(data){ // recorde de uma conta guardada
   try{const r=JSON.parse(data[RANK_KEY]||'[]');return Math.max(0,...r.map(x=>Number(x.score)||0));}catch{return 0;}
 }
 function renderAccount(){
-  const w=accountWelcome,s=expansion.snapshot(),secrets=[14,15,16,17].filter(id=>s.secrets[id].encountered).length;
+  const w=accountWelcome,s=expansion.snapshot();
   $('account').classList.toggle('welcome',w);$('account-heading').textContent=w?'Entre no tatame':'Sua conta';
   $('account-sub').textContent=w?'Crie sua conta para guardar tudo o que você conquistar':'Tudo é salvo sozinho neste aparelho';
   $('account-create').hidden=!w;$('account-mine').hidden=w;$('account-close').hidden=w;$('account-new').hidden=w;
   $('account-name').textContent=playerProfile.name||'Sem apelido';
-  const stats=[[best.toLocaleString('pt-BR')+' m','recorde'],[economy.balance().toLocaleString('pt-BR'),'Oss'],[defeatedBosses.size+' de 13','chefões'],[secrets+' de 4','chefes secretos'],[s.achievements.length+' de '+ACHIEVEMENT_CATALOG.length,'conquistas'],[s.counters.runs.toLocaleString('pt-BR'),'corridas']];
+  const stats=[[best.toLocaleString('pt-BR')+' m','recorde'],[economy.balance().toLocaleString('pt-BR'),'Oss'],[bossesBeaten()+' de '+BOSS_COUNT,'chefões'],[s.achievements.length+' de '+ACHIEVEMENT_CATALOG.length,'conquistas'],[s.counters.runs.toLocaleString('pt-BR'),'corridas']];
   $('account-stats').replaceChildren(...stats.map(([v,t])=>{const d=document.createElement('div'),b=document.createElement('strong'),m=document.createElement('small');b.textContent=v;m.textContent=t;d.append(b,m);return d;}));
   const others=accounts.list.filter(x=>x.id!==accounts.active);$('account-others').hidden=!others.length;
   $('account-list').replaceChildren(...others.map(x=>{
@@ -4411,7 +4456,7 @@ function namedSave(d,nick){ // o apelido da conta manda no perfil e nos recordes
   const p=jp(d[PLAYER_PROFILE_KEY])||{schema:1,equipped:{...DEFAULT_EQUIPPED}};d[PLAYER_PROFILE_KEY]=JSON.stringify({...p,name:nick});
   const r=jp(d[RANK_KEY]);if(Array.isArray(r))d[RANK_KEY]=JSON.stringify(r.map(x=>x.playerId==='local-player'?{...x,name:nick}:x));return d;
 }
-const bestOf=d=>Math.min(20000,Math.floor(statOf(d)));
+const bestOf=d=>Math.min(30000,Math.floor(statOf(d)));
 const calm=()=>mode==='menu'&&['wardrobe','achievements','boss-roster','account'].every(id=>$(id).hidden);
 async function pull(){
   const t=await token(),rows=await call('/rest/v1/saves?select=nickname,data,version&user_id=eq.'+session.uid,{method:'GET',auth:t});
@@ -4517,7 +4562,7 @@ function initOnline(){
 /* ============================================================
    APRESENTAÇÃO · câmera, partida, telas e som
    ============================================================ */
-const MENU_TEXT='Pulo duplo, asa de kimono e 13 chefões no caminho.';
+const MENU_TEXT='Pulo duplo, asa de kimono e 17 chefões no caminho.';
 let maxDpr=2,slowFrames=0,WS=1,animT=0,runPhase=0,landT=0,prevPy=0,stepSide=0,wardrobePreviewLook=null,pops=[],menuT=0;
 function setAppGameActive(){}
 /* Sempre deitado: com o celular em pé, a tela inteira gira 90 graus. */
@@ -4555,18 +4600,18 @@ function paintProfileFace(){faceInto($('profile-face'),heroLook(getEquippedCosme
 function paintBossPortrait(c,b){const h=bossLook(b).h;faceInto(c,h,h.m==='smirk'?'smirk':'grin',.9,.57);}
 let bossFaceId=0,nextFaceLevel=0;
 function paintBossFace(b){$('boss-name').classList.toggle('long',b.name.length>24);if(bossFaceId===b.id)return;bossFaceId=b.id;const c=$('boss-face');if(c)onCanvas(c,(w,h)=>{ctx.translate(w*.5,h*.58);ctx.scale(-w/124,w/124);paintHead({...bossLook(b).h,live:1},'grin',.3);});}
-function paintNextFace(level){if(nextFaceLevel===level)return;nextFaceLevel=level;const c=$('next-face');if(c)onCanvas(c,(w,h)=>{ctx.translate(w*.5,h*.58);ctx.scale(-w/124,w/124);paintHead({...bossLook(BOSS_CATALOG[level-1]).h,live:1},'grin',.3);});}
+function paintNextFace(level){if(nextFaceLevel===level)return;nextFaceLevel=level;const c=$('next-face');if(c)onCanvas(c,(w,h)=>{ctx.translate(w*.5,h*.58);ctx.scale(-w/124,w/124);paintHead({...bossLook(getLevelConfig(level).boss).h,live:1},'grin',.3);});}
 function setPauseIcon(p){$('pause').classList.toggle('is-paused',p);}
 let splashTimer=0;
 function showBossSplash(b){
-  $('splash-kicker').textContent=practiceBossId?'Revanche':b.secret?'Encontro secreto':'Chefe '+b.id+' de 13';
+  $('splash-kicker').textContent=practiceBossId?'Revanche':'Chefe '+placeOf(b.id)+' de '+BOSS_COUNT;
   $('splash-name').textContent=b.name;$('splash-title').textContent=b.title;
   const s=$('boss-splash');s.hidden=false;s.classList.remove('go');void s.offsetWidth;s.classList.add('go');splashTimer=1.7;
 }
 
 /* ---------- ameaças ---------- */
 /* Avisos escritos só na primeira fase (até vencer o primeiro chefe). Depois, só seta, cor e brilho. */
-const teaching=()=>nextBoss<=1000;
+const teaching=()=>nextBoss<=BOSS_STEP;
 function cueChip(x,y,act,word,hot,text){
   const quiet=!teaching();if(quiet)word=false;
   const A=ACTS[act],c=A.c,s=(hot?1.16+.06*Math.sin(animT*26):1)*(quiet?1.22:1),t=text||A.w;
@@ -4603,7 +4648,7 @@ function drawHeroNow(){
   if(mode==='over'&&koEnemy){const t=koT,low=!koEnemy.grade&&actOf(koEnemy)!=='slide';y=Math.min(FLOOR+4,FLOOR-py-(low?210:150)*t+520*t*t);if(t>.78)y=FLOOR+4;const X=x-Math.min(t,.7)*70;groundShadow(X,46);drawHero(X,y,1,look,poseHurt(t));
     if(t>.5)for(let i=0;i<3;i++){const a=animT*4+i*2.1;star(X-62+Math.cos(a)*30,FLOOR-72+Math.sin(a)*9,8,'#ffd05e');}return;}
   if(safeT>0&&mode==='running'&&Math.sin(animT*34)<-.35)ctx.globalAlpha=.5;
-  if(riding()){drawRider();ctx.globalAlpha=1;return;}if(rolling()){drawRoller();ctx.globalAlpha=1;return;}
+  if(riding()){drawRider();ctx.globalAlpha=1;return;}if(sleighOn()){drawSleigh();ctx.globalAlpha=1;return;}if(rolling()){drawRoller();ctx.globalAlpha=1;return;}
   const big=bigOn()?giantScale():1;
   groundShadow(x,46*big,py);if(gliding){drawWind();look={...look,accessory:BACK_ITEMS.includes(look.accessory)?'none':look.accessory};}drawHero(x,y,big,look,heroPose(),powerKind==='belt'&&powerOn()&&mode==='running'&&Math.sin(animT*24)<0?-1:1);
   ctx.globalAlpha=1;if((heldDuck||duckTime>0)&&py<6){ctx.globalAlpha=.75;seg(x-58,FLOOR-8,x-104,FLOOR-8,'#fff',3);seg(x-52,FLOOR-22,x-84,FLOOR-22,'#fff',2.4);ctx.globalAlpha=1;}
@@ -4624,7 +4669,7 @@ function drawEnemyNow(e,threat){
   if(e.x>=VR+20||threatBox(e).r<playerX()+30)return;
   const mine=threat&&threat.enemy===e,again=mine&&py>0&&!doubled&&(act==='double'||act==='glide'),hold=mine&&doubled&&act==='glide';
   const cx=clamp(e.x,playerX()+90,VR-96),cy=e.type==='tower'?FLOOR-236:e.type==='train'||low?FLOOR-104:Math.max(FLOOR-(e.type==='dive'?250+diveLift(e):240),VT+128);
-  cueChip(cx,cy,act,nextBoss<=2000||act==='double'||act==='glide',hot||again||hold,again?'DE NOVO!':hold?'SEGURE!':'');
+  cueChip(cx,cy,act,nextBoss<=BOSS_STEP*2||act==='double'||act==='glide',hot||again||hold,again?'DE NOVO!':hold?'SEGURE!':'');
 }
 function bossScale(b=boss){return clamp((W-playerX())/420,1.62,2.16)*(b&&b.id===14?.94:1);}
 let aura=null;
